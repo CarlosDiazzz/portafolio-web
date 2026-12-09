@@ -1,0 +1,566 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import type { Content } from '../i18n/types';
+import { email, linkedin, github } from '../i18n/contact';
+
+interface Props { c: Content }
+const { c } = Astro.props;
+const u = c.ui;
+const nav = [
+  ['proyectos', u.navProjects, '02'],
+  ['experiencia', u.navExperience, '03'],
+  ['logros', u.navAchievements, '04'],
+  ['habilidades', u.navSkills, '05'],
+  ['contacto', u.navContact, '06'],
+];
+const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
+const wrap = 'mx-auto w-full max-w-6xl px-5 sm:px-8';
+const btn = 'group inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 text-sm font-medium tracking-wide transition-colors';
+const mono = 'font-mono text-xs uppercase tracking-[0.18em]';
+const label = `${mono} text-muted`;
+const ulink = 'underline decoration-1 underline-offset-4 decoration-line hover:decoration-accent hover:text-accent';
+const [lead, ...restAbout] = c.about;
+---
+<Base c={c}>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg">{u.skip}</a>
+
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
+    <div class={`${wrap} flex h-16 items-center justify-between gap-4`}>
+      <a href="#inicio" class="flex items-center gap-3" aria-label="Carlos Díaz Vásquez">
+        <span aria-hidden="true" class="grid size-8 place-items-center bg-ink font-mono text-xs font-medium text-paper">CD</span>
+        <span class="hidden text-sm font-semibold tracking-wide sm:inline">Carlos Díaz Vásquez</span>
+      </a>
+      <nav aria-label={u.nav} class="hidden md:block">
+        <ul class="flex items-center gap-1">
+          {nav.map(([id, text, n]) => (
+            <li><a href={`#${id}`} data-nav={id} class="group inline-flex min-h-11 items-center gap-2 px-3 text-sm text-muted transition-colors hover:text-ink aria-[current=true]:text-ink">
+              <span class="font-mono text-[11px] text-accent">{n}</span>{text}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href={c.cv.href} download={c.cv.file} class="hidden min-h-11 items-center border border-line px-4 text-sm font-medium hover:border-ink sm:inline-flex">{u.btnCv}</a>
+        <button type="button" id="theme-toggle" data-label-dark={u.themeToDark} data-label-light={u.themeToLight} aria-label={u.themeToDark}
+          class="inline-flex size-11 items-center justify-center border border-line hover:border-ink">
+          <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a href={c.altPath} hreflang={c.lang === 'es' ? 'en' : 'es-MX'} lang={c.lang === 'es' ? 'en' : 'es'} aria-label={u.langLabel}
+           class="inline-flex min-h-11 min-w-11 items-center justify-center border border-line px-3 font-mono text-xs font-medium tracking-widest hover:border-ink">
+          <span aria-hidden="true">{u.langCode}</span>
+        </a>
+      </div>
+    </div>
+    <div id="progress" class="absolute inset-x-0 bottom-[-1px] h-0.5 origin-left scale-x-0 bg-accent"></div>
+  </header>
+
+  <!-- Navegación móvil: barra inferior fija con las secciones -->
+  <nav aria-label={u.nav} class="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper/95 backdrop-blur-md md:hidden">
+    <ul class="flex overflow-x-auto px-2">
+      {nav.map(([id, text, n]) => (
+        <li class="shrink-0"><a href={`#${id}`} data-nav={id} class="flex min-h-12 items-center gap-1.5 px-3 text-[13px] text-muted aria-[current=true]:text-ink">
+          <span class="font-mono text-[10px] text-accent">{n}</span>{text}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <main id="contenido" class="pb-12 md:pb-0">
+    <!-- HERO -->
+    <section id="inicio" class="relative isolate overflow-hidden pt-16">
+      <div class="hero-grid absolute inset-0 -z-10" data-parallax aria-hidden="true"></div>
+      <div class={`${wrap} flex min-h-[calc(100svh-4rem)] flex-col justify-between pt-16 sm:pt-24`}>
+        <div>
+          <p class={`${mono} rise text-accent`} style="--i:0">{c.hero.role}</p>
+          <h1 class="mt-6 text-[clamp(3rem,10.5vw,8.5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+            <span class="rise block" style="--i:1">Carlos</span>
+            <span class="rise block" style="--i:2">Díaz Vásquez</span>
+          </h1>
+          <div class="mt-10 grid gap-8 lg:grid-cols-12">
+            <p class="rise text-xl leading-relaxed text-ink sm:text-2xl lg:col-span-6" style="--i:3">{c.hero.value}</p>
+            <div class="rise lg:col-span-6 lg:pl-10" style="--i:4">
+              <p class="text-muted">{c.hero.meta}</p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="#proyectos" class={`${btn} bg-ink text-paper hover:bg-accent hover:text-accent-fg`}>{u.btnProjects}<span class="arrow" aria-hidden="true">↓</span></a>
+                <a href={c.cv.href} download={c.cv.file} class={`${btn} border border-ink hover:bg-ink hover:text-paper`}>{u.btnCv}</a>
+                <a href="#contacto" class={`${btn} border border-line hover:border-ink`}>{u.btnContact}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <dl data-reveal class="mt-16 grid grid-cols-2 border-y border-line lg:grid-cols-4">
+          {c.metrics.map((m) => (
+            <div class="flex flex-col-reverse justify-end border-line px-0 py-6 [&:nth-child(odd)]:border-r [&:nth-child(-n+2)]:border-b lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0 sm:[&:nth-child(odd)]:pr-6 [&:nth-child(even)]:pl-5 lg:[&:nth-child(even)]:pl-6">
+              <dt class="mt-2 text-[13px] leading-snug text-muted">{m.label}</dt>
+              <dd class="text-4xl font-semibold tracking-tight sm:text-5xl"><span data-count={m.value}>{m.value}</span></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- 01 SOBRE MÍ -->
+    <section id="sobre-mi" aria-labelledby="h-about" class="py-20 sm:py-28">
+      <div class={wrap}>
+        <div class="mb-12 flex items-center gap-4"><span class="font-mono text-xs text-accent">01</span><h2 id="h-about" class={`${mono} font-medium`}>{u.about}</h2><div data-rule class="h-px flex-1 bg-line"></div></div>
+        <div class="grid gap-10 lg:grid-cols-12">
+          <p data-reveal class="text-3xl font-light leading-tight tracking-tight sm:text-4xl lg:col-span-8">{lead}</p>
+          <div data-reveal class="space-y-4 text-lg leading-relaxed text-muted lg:col-span-4">
+            {restAbout.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PROYECTOS -->
+    <section id="proyectos" aria-labelledby="h-projects" class="border-t border-line py-20 sm:py-28">
+      <div class={wrap}>
+        <div class="mb-6 flex items-center gap-4"><span class="font-mono text-xs text-accent">02</span><h2 id="h-projects" class={`${mono} font-medium`}>{u.projects}</h2><div data-rule class="h-px flex-1 bg-line"></div></div>
+        <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
+          <p data-reveal class="max-w-2xl text-lg text-muted">{u.projectsIntro}</p>
+          <button type="button" id="motion-toggle" data-pause={u.motionPause} data-play={u.motionPlay} aria-pressed="false"
+            class="inline-flex min-h-11 items-center gap-2 border border-line px-4 font-mono text-xs uppercase tracking-[0.14em] hover:border-ink">
+            <span aria-hidden="true" data-motion-icon>❚❚</span><span data-motion-label>{u.motionPause}</span>
+          </button>
+        </div>
+
+        <ul class="grid gap-6 md:grid-cols-2">
+          {c.projects.map((p, i) => (
+            <li data-reveal>
+              <button type="button" data-open={p.id} aria-haspopup="dialog" aria-labelledby={`ct-${p.id}`} aria-describedby={`cd-${p.id}`}
+                class="group flex h-full w-full flex-col border border-line bg-card text-left transition-colors hover:border-accent focus-visible:border-accent">
+                <div data-carousel={p.id} class="relative aspect-[16/10] overflow-hidden border-b border-line bg-paper">
+                  {p.shots.length > 0 ? p.shots.map((sh, k) => (
+                    <div data-slide class="absolute inset-0 flex items-center justify-center bg-card" style={k === 0 ? '' : 'opacity:0'}>
+                      <Picture src={sh.src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 1000]} sizes="(min-width: 768px) 520px, 90vw"
+                        loading="lazy" decoding="async" pictureAttributes={{ style: 'display:contents' }}
+                        class={sh.src.height > sh.src.width ? 'h-full w-full object-contain' : 'h-full w-full object-cover object-top'} />
+                    </div>
+                  )) : <div class="absolute inset-0 grid place-items-center font-mono text-6xl text-accent">{String(i + 1).padStart(2, '0')}</div>}
+                  <span class="absolute left-3 top-3 bg-ink px-2 py-1 font-mono text-[11px] text-paper" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  {p.shots.length > 1 && (
+                    <span class="absolute bottom-3 left-3 flex gap-1.5 bg-black/55 px-2 py-1.5" aria-hidden="true">
+                      {p.shots.map((_, k) => <span data-pip class="h-0.5 w-6 bg-white" style={k === 0 ? '' : 'opacity:.4'}></span>)}
+                    </span>
+                  )}
+                </div>
+                <div class="flex flex-1 flex-col p-5 sm:p-6">
+                  <p class={`${label} leading-relaxed`} id={`cd-${p.id}`}>{p.tag}</p>
+                  <h3 id={`ct-${p.id}`} class="mt-3 text-xl font-semibold leading-tight tracking-tight sm:text-2xl">{p.name}</h3>
+                  <p class="mt-3 line-clamp-3 text-muted">{p.what}</p>
+                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-hidden="true">
+                    {p.stack.slice(0, 4).map((t) => <li class="border border-line px-2 py-0.5 font-mono text-[11px]">{t}</li>)}
+                    {p.stack.length > 4 && <li class="px-1 py-0.5 font-mono text-[11px] text-muted">+{p.stack.length - 4}</li>}
+                  </ul>
+                  <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-accent">{u.open}<span class="arrow" aria-hidden="true">↗</span></span>
+                </div>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 EXPERIENCIA (banda oscura) -->
+    <section id="experiencia" aria-labelledby="h-exp" class="band bg-band py-20 text-band-fg sm:py-28">
+      <div class={wrap}>
+        <div class="mb-12 flex items-center gap-4"><span class="font-mono text-xs text-band-accent">03</span><h2 id="h-exp" class={`${mono} font-medium`}>{u.experience}</h2><div data-rule class="h-px flex-1 bg-band-line"></div></div>
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div data-reveal class="lg:col-span-5">
+            <h3 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{c.experience.role}</h3>
+            <p class="mt-3 text-lg text-band-muted">{c.experience.context}</p>
+            <p class={`${mono} mt-6 text-band-muted`}>{c.experience.place}</p>
+            <p class={`${mono} mt-2 text-band-accent`}>● {c.experience.status}</p>
+          </div>
+          <div class="lg:col-span-7">
+            <ol class="border-t border-band-line">
+              {c.experience.bullets.map((b, k) => (
+                <li data-reveal class="grid grid-cols-[2.5rem_1fr] gap-2 border-b border-band-line py-4 text-lg">
+                  <span class="font-mono text-xs text-band-accent" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span><span>{b}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-5 text-sm text-band-muted">{c.experience.note}</p>
+            <p class="mt-3"><a href="#reservas" data-open-link="reservas" class="text-sm underline decoration-band-line underline-offset-4 hover:decoration-band-accent">{u.projects} → {c.projects.find((p) => p.id === 'reservas')?.name} <span class="arrow" aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 LOGROS -->
+    <section id="logros" aria-labelledby="h-ach" class="py-20 sm:py-28">
+      <div class={wrap}>
+        <div class="mb-12 flex items-center gap-4"><span class="font-mono text-xs text-accent">04</span><h2 id="h-ach" class={`${mono} font-medium`}>{u.achievements}</h2><div data-rule class="h-px flex-1 bg-line"></div></div>
+        <ul class="grid gap-4 md:grid-cols-3">
+          {c.achievements.map((a, k) => (
+            <li data-reveal class={`flex min-h-56 flex-col justify-between p-6 sm:p-8 ${k === 0 ? 'bg-ink text-paper' : 'border border-line bg-card'}`}>
+              <span class={`${mono} ${k === 0 ? 'text-accent-fg/70 opacity-80' : 'text-accent'}`} aria-hidden="true">HackaTec 2026</span>
+              <div>
+                <p class="text-4xl font-semibold leading-none tracking-tight sm:text-5xl">{a.place}</p>
+                <p class={`mt-4 text-sm leading-snug ${k === 0 ? 'opacity-75' : 'text-muted'}`}>{a.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 HABILIDADES -->
+    <section id="habilidades" aria-labelledby="h-skills" class="border-t border-line py-20 sm:py-28">
+      <div class={wrap}>
+        <div class="mb-6 flex items-center gap-4"><span class="font-mono text-xs text-accent">05</span><h2 id="h-skills" class={`${mono} font-medium`}>{u.skills}</h2><div data-rule class="h-px flex-1 bg-line"></div></div>
+        <p data-reveal class="mb-12 max-w-2xl text-lg text-muted">{u.skillsIntro}</p>
+        <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {c.skills.map((s) => (
+            <section data-reveal aria-label={s.group} class="bg-paper p-6">
+              <h3 class={`${mono} text-accent`}>{s.group}</h3>
+              <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1.5">
+                {s.items.split(' · ').map((it) => <li class="text-[15px]">{it}</li>)}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 CONTACTO (banda oscura) -->
+    <section id="contacto" aria-labelledby="h-contact" class="band bg-band py-20 text-band-fg sm:py-28">
+      <div class={wrap}>
+        <div class="mb-12 flex items-center gap-4"><span class="font-mono text-xs text-band-accent">06</span><h2 id="h-contact" class={`${mono} font-medium`}>{u.contact}</h2><div data-rule class="h-px flex-1 bg-band-line"></div></div>
+        <p data-reveal class="max-w-3xl text-3xl font-light leading-tight tracking-tight sm:text-5xl">{u.contactLead}</p>
+        <p data-reveal class="mt-10">
+          <a href={`mailto:${email}`} class="break-all text-xl font-medium underline decoration-band-line underline-offset-8 hover:decoration-band-accent sm:text-3xl">{email}</a>
+        </p>
+        <ul data-reveal class="mt-10 grid gap-px border border-band-line bg-band-line sm:grid-cols-3">
+          <li class="bg-band p-5"><p class={`${mono} text-band-muted`}>LinkedIn</p><a class="mt-2 inline-block break-all underline decoration-band-line underline-offset-4 hover:decoration-band-accent" href={linkedin} rel="noopener">{strip(linkedin)} <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="bg-band p-5"><p class={`${mono} text-band-muted`}>GitHub</p><a class="mt-2 inline-block break-all underline decoration-band-line underline-offset-4 hover:decoration-band-accent" href={github} rel="noopener">{strip(github)} <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="bg-band p-5"><p class={`${mono} text-band-muted`}>CV (PDF)</p><a class="mt-2 inline-block underline decoration-band-line underline-offset-4 hover:decoration-band-accent" href={c.cv.href} download={c.cv.file}>{u.btnCv} <span class="arrow" aria-hidden="true">↓</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line pb-16 md:pb-0">
+    <div class={`${wrap} flex flex-wrap items-center justify-between gap-3 py-6 text-sm text-muted`}>
+      <p>{u.footer}</p>
+      <a href="#inicio" class={`${ulink} inline-flex min-h-11 items-center`}>{u.top} <span class="arrow ml-1" aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <noscript><style>.project-dialog{display:block!important;position:static!important;height:auto!important} [data-open],#motion-toggle{display:none}</style></noscript>
+  {c.projects.map((p, i) => (
+    <dialog id={`d-${p.id}`} data-dialog={p.id} aria-labelledby={`dt-${p.id}`} class="project-dialog">
+      <div data-backdrop class="fixed inset-0 bg-black/65 backdrop-blur-sm"></div>
+      <div data-scroller class="absolute inset-0 overflow-y-auto overscroll-contain">
+        <div class="mx-auto w-full max-w-5xl sm:px-6 sm:py-10">
+          <div data-panel class="relative min-h-screen border-line bg-paper sm:min-h-0 sm:border">
+            <div class="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-line bg-paper/95 px-5 py-3 backdrop-blur sm:px-8">
+              <p class={`${mono} text-muted`}><span class="text-accent">{String(i + 1).padStart(2, '0')}</span> / {String(c.projects.length).padStart(2, '0')} · {u.project}</p>
+              <button type="button" data-close class="inline-flex min-h-11 items-center gap-2 border border-line px-4 text-sm font-medium hover:border-ink">{u.close}<span aria-hidden="true">✕</span></button>
+            </div>
+
+            {p.shots.length > 0 && (
+              <div data-carousel-modal={p.id} role="group" aria-roledescription="carousel" aria-label={`${u.gallery}: ${p.name}`} class="border-b border-line bg-card">
+                <div class="relative aspect-[16/9] overflow-hidden sm:aspect-[2/1]">
+                  {p.shots.map((sh, k) => (
+                    <figure data-slide data-cap={sh.caption ?? ''} class="absolute inset-0 m-0 flex items-center justify-center p-3 sm:p-5" style={k === 0 ? '' : 'opacity:0'} aria-hidden={k === 0 ? 'false' : 'true'}>
+                      <Picture src={sh.src} alt={sh.alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[720, 1000, 1400, 1800]} sizes="(min-width: 1024px) 960px, 94vw"
+                        loading="lazy" decoding="async" pictureAttributes={{ style: 'display:contents' }} class="h-full w-full object-contain" />
+                    </figure>
+                  ))}
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3 sm:px-8">
+                  <p class="min-h-5 flex-1 text-sm text-muted" data-caption></p>
+                  {p.shots.length > 1 && (
+                    <div class="flex items-center gap-3">
+                      <span class="font-mono text-xs text-muted" aria-hidden="true"><span data-counter>1</span> {u.of} {p.shots.length}</span>
+                      <div class="flex gap-1.5">
+                        {p.shots.map((_, k) => <button type="button" data-dot={k} aria-label={`${u.figure} ${k + 1} ${u.of} ${p.shots.length}`} class="grid size-7 place-items-center"><span class="h-0.5 w-6 bg-line transition-colors" data-dot-bar></span></button>)}
+                      </div>
+                      <button type="button" data-pause-slides data-pause={u.pause} data-play={u.play} aria-label={u.pause} aria-pressed="false" class="grid size-9 place-items-center border border-line text-[10px] hover:border-ink"><span aria-hidden="true" data-pause-icon>❚❚</span></button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div class="px-5 py-10 sm:px-10 sm:py-14">
+              <p data-stagger class={`${label} leading-relaxed`}>{p.tag}</p>
+              <h2 id={`dt-${p.id}`} data-stagger class="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{p.name}</h2>
+              <p data-stagger class="mt-6 max-w-3xl text-xl leading-snug text-muted sm:text-2xl">{p.what}</p>
+
+              <div class="mt-12 grid gap-12 lg:grid-cols-12">
+                <div data-stagger class="lg:col-span-7">
+                  <h3 class={`${label} mb-3`}>{u.did}</h3>
+                  <ol class="border-t border-line">
+                    {p.did.map((d, k) => (
+                      <li class="grid grid-cols-[2.5rem_1fr] gap-2 border-b border-line py-3.5">
+                        <span class="font-mono text-xs text-accent" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span><span>{d}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <div class="space-y-6 lg:col-span-5">
+                  <div data-stagger class="border-l-2 border-accent bg-card p-5">
+                    <h3 class={label}>{u.result}</h3><p class="mt-2">{p.result}</p>
+                  </div>
+                  {p.scope && (
+                    <div data-stagger class="border-l-2 border-line bg-card p-5">
+                      <h3 class={label}>{u.scope}</h3><p class="mt-2 text-muted">{p.scope}</p>
+                    </div>
+                  )}
+                  <div data-stagger>
+                    <h3 class={label}>{u.stack}</h3>
+                    <ul class="mt-3 flex flex-wrap gap-1.5">
+                      {p.stack.map((t) => <li class="border border-line bg-card px-2.5 py-1 font-mono text-[11px]">{t}</li>)}
+                    </ul>
+                  </div>
+                  <div data-stagger>
+                    <h3 class={label}>{u.repos}</h3>
+                    {p.links.length ? (
+                      <ul class="mt-3 space-y-1.5">
+                        {p.links.map((l) => <li><a class={ulink} href={l.href} rel="noopener">{l.label} <span class="arrow" aria-hidden="true">↗</span></a></li>)}
+                      </ul>
+                    ) : <p class="mt-2 text-sm text-muted">{u.noRepo}</p>}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 border-t border-line">
+              <button type="button" data-go={c.projects[(i + c.projects.length - 1) % c.projects.length].id} class="group flex flex-col items-start gap-1 border-r border-line p-5 text-left hover:bg-card sm:px-10">
+                <span class={`${mono} text-muted`}>← {u.prevProject}</span><span class="font-medium">{c.projects[(i + c.projects.length - 1) % c.projects.length].name}</span>
+              </button>
+              <button type="button" data-go={c.projects[(i + 1) % c.projects.length].id} class="group flex flex-col items-end gap-1 p-5 text-right hover:bg-card sm:px-10">
+                <span class={`${mono} text-muted`}>{u.nextProject} →</span><span class="font-medium">{c.projects[(i + 1) % c.projects.length].name}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  ))}
+
+  <script>
+    import { animate, inView, scroll, stagger } from 'motion';
+
+    const ease = [0.22, 1, 0.36, 1] as const;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (window as any).__motion = true;
+    const root = document.documentElement;
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string, ctx: ParentNode = document) => ctx.querySelector<T>(sel);
+    const $$ = <T extends HTMLElement = HTMLElement>(sel: string, ctx: ParentNode = document) => Array.from(ctx.querySelectorAll<T>(sel));
+
+    /* ---------- Tema claro / oscuro ---------- */
+    const tbtn = $('#theme-toggle')!;
+    const applyTheme = (t: string) => {
+      root.dataset.theme = t;
+      tbtn.setAttribute('aria-label', (t === 'dark' ? tbtn.dataset.labelLight : tbtn.dataset.labelDark) || '');
+    };
+    applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+    tbtn.addEventListener('click', () => {
+      const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(t);
+      try { localStorage.setItem('theme', t); } catch {}
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      try { if (localStorage.getItem('theme')) return; } catch {}
+      applyTheme(e.matches ? 'dark' : 'light');
+    });
+
+    /* ---------- Pausa global de animaciones de capturas ---------- */
+    let motionPaused = reduce;
+    const mt = $('#motion-toggle');
+    const syncMotionToggle = () => {
+      if (!mt) return;
+      mt.setAttribute('aria-pressed', String(motionPaused));
+      $('[data-motion-label]', mt)!.textContent = (motionPaused ? mt.dataset.play : mt.dataset.pause) || '';
+      $('[data-motion-icon]', mt)!.textContent = motionPaused ? '▶' : '❚❚';
+    };
+    syncMotionToggle();
+    mt?.addEventListener('click', () => { motionPaused = !motionPaused; syncMotionToggle(); });
+
+    /* ---------- Carrusel de capturas (cada 5 s, con transición) ---------- */
+    class Carousel {
+      slides: HTMLElement[]; pips: HTMLElement[]; dots: HTMLElement[]; i = 0;
+      timer?: number; hover = false; userPaused = false; counter?: HTMLElement | null; caption?: HTMLElement | null;
+      constructor(public el: HTMLElement, public interval = 5000) {
+        this.slides = $$('[data-slide]', el);
+        this.pips = $$('[data-pip]', el);
+        this.dots = $$('[data-dot]', el);
+        this.counter = $('[data-counter]', el);
+        this.caption = $('[data-caption]', el);
+        el.addEventListener('mouseenter', () => (this.hover = true));
+        el.addEventListener('mouseleave', () => (this.hover = false));
+        el.addEventListener('focusin', () => (this.hover = true));
+        el.addEventListener('focusout', () => (this.hover = false));
+        this.dots.forEach((d) => d.addEventListener('click', () => { this.go(Number(d.dataset.dot)); this.restart(); }));
+        this.sync();
+      }
+      get n() { return this.slides.length; }
+      sync() {
+        this.slides.forEach((sl, k) => {
+          const on = k === this.i;
+          if (sl.hasAttribute('aria-hidden')) sl.setAttribute('aria-hidden', String(!on));
+        });
+        this.pips.forEach((pp, k) => (pp.style.opacity = k === this.i ? '1' : '0.4'));
+        this.dots.forEach((d, k) => { const bar = $('[data-dot-bar]', d); if (bar) bar.style.backgroundColor = k === this.i ? 'var(--color-accent)' : ''; });
+        if (this.counter) this.counter.textContent = String(this.i + 1);
+        if (this.caption) this.caption.textContent = this.slides[this.i]?.dataset.cap || '';
+      }
+      go(next: number) {
+        if (next === this.i || this.n < 2) return;
+        const prev = this.slides[this.i], cur = this.slides[next];
+        if (reduce) { prev.style.opacity = '0'; cur.style.opacity = '1'; }
+        else {
+          animate(prev, { opacity: [1, 0] }, { duration: 0.7 });
+          animate(cur, { opacity: [0, 1], transform: ['scale(1.05)', 'scale(1)'] }, { duration: 1, ease });
+        }
+        this.i = next; this.sync();
+      }
+      next() { this.go((this.i + 1) % this.n); }
+      canRun() {
+        const inDialog = !!this.el.closest('dialog');
+        const modalOpen = root.classList.contains('modal-open');
+        return !this.hover && !this.userPaused && !motionPaused && !document.hidden && (inDialog ? modalOpen : !modalOpen);
+      }
+      start() {
+        if (this.timer || this.n < 2) return;
+        this.timer = window.setInterval(() => { if (this.canRun()) this.next(); }, this.interval);
+      }
+      stop() { clearInterval(this.timer); this.timer = undefined; }
+      restart() { this.stop(); this.start(); }
+    }
+
+    // Tarjetas: arrancan solo cuando están en pantalla, desfasadas entre sí.
+    $$('[data-carousel]').forEach((el, k) => {
+      const car = new Carousel(el, 5000);
+      let delay: number | undefined;
+      new IntersectionObserver((es) => es.forEach((e) => {
+        clearTimeout(delay);
+        if (e.isIntersecting) delay = window.setTimeout(() => car.start(), (k % 3) * 900); else car.stop();
+      }), { threshold: 0.3 }).observe(el);
+    });
+
+    /* ---------- Modal de proyecto ---------- */
+    const modalCarousels = new Map<string, Carousel>();
+    let current: HTMLDialogElement | null = null;
+
+    function modalCarousel(d: HTMLDialogElement) {
+      const id = d.dataset.dialog!;
+      if (modalCarousels.has(id)) return modalCarousels.get(id)!;
+      const el = $('[data-carousel-modal]', d);
+      if (!el) return null;
+      const car = new Carousel(el, 5000);
+      car.userPaused = reduce;
+      const pb = $('[data-pause-slides]', el);
+      const icon = pb && $('[data-pause-icon]', pb);
+      const syncPb = () => {
+        if (!pb || !icon) return;
+        pb.setAttribute('aria-pressed', String(car.userPaused));
+        pb.setAttribute('aria-label', (car.userPaused ? pb.dataset.play : pb.dataset.pause) || '');
+        icon.textContent = car.userPaused ? '▶' : '❚❚';
+      };
+      syncPb();
+      pb?.addEventListener('click', () => { car.userPaused = !car.userPaused; syncPb(); });
+      modalCarousels.set(id, car);
+      return car;
+    }
+
+    function openProject(id: string, from?: HTMLElement | null) {
+      const d = document.getElementById('d-' + id) as HTMLDialogElement | null;
+      if (!d || d.open) return;
+      if (current) closeNow(current);
+      const panel = $('[data-panel]', d)!, back = $('[data-backdrop]', d)!, scroller = $('[data-scroller]', d)!;
+      root.classList.add('modal-open');
+      d.showModal();
+      scroller.scrollTop = 0;
+      current = d;
+      history.replaceState(null, '', '#' + id);
+      if (!reduce) {
+        const r = from?.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+        const ox = r ? r.left + r.width / 2 - pr.left : pr.width / 2;
+        const oy = r ? Math.min(Math.max(r.top + r.height / 2 - pr.top, 0), 600) : 80;
+        panel.style.transformOrigin = `${ox}px ${oy}px`;
+        animate(back, { opacity: [0, 1] }, { duration: 0.4 });
+        animate(panel, { opacity: [0, 1], transform: ['translateY(56px) scale(0.92)', 'translateY(0px) scale(1)'] }, { duration: 0.6, ease });
+        animate($$('[data-stagger]', d), { opacity: [0, 1], transform: ['translateY(22px)', 'translateY(0px)'] }, { delay: stagger(0.07, { startDelay: 0.28 }), duration: 0.7, ease });
+      }
+      modalCarousel(d)?.start();
+    }
+
+    function resetStyles(d: HTMLDialogElement) {
+      [$('[data-panel]', d), $('[data-backdrop]', d)].forEach((e) => { if (e) { e.style.opacity = ''; e.style.transform = ''; } });
+    }
+    function closeNow(d: HTMLDialogElement) { if (d.open) d.close(); }
+    async function closeProject(d: HTMLDialogElement) {
+      if (!d.open) return;
+      if (!reduce) {
+        await Promise.all([
+          animate($('[data-panel]', d)!, { opacity: [1, 0], transform: ['translateY(0px) scale(1)', 'translateY(36px) scale(0.97)'] }, { duration: 0.3, ease: [0.4, 0, 1, 1] }),
+          animate($('[data-backdrop]', d)!, { opacity: [1, 0] }, { duration: 0.3 }),
+        ]);
+      }
+      closeNow(d);
+    }
+
+    $$<HTMLDialogElement>('dialog[data-dialog]').forEach((d) => {
+      d.addEventListener('cancel', (e) => { e.preventDefault(); closeProject(d); });
+      d.addEventListener('close', () => {
+        resetStyles(d);
+        modalCarousels.get(d.dataset.dialog!)?.stop();
+        if (current === d) {
+          current = null;
+          root.classList.remove('modal-open');
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      });
+      $('[data-scroller]', d)!.addEventListener('click', (e) => {
+        if (!(e.target as HTMLElement).closest('[data-panel]')) closeProject(d);
+      });
+      $$('[data-close]', d).forEach((b) => b.addEventListener('click', () => closeProject(d)));
+      $$('[data-go]', d).forEach((b) => b.addEventListener('click', () => { const id = b.dataset.go!; closeNow(d); openProject(id, null); }));
+    });
+
+    $$('[data-open]').forEach((b) => b.addEventListener('click', () => openProject(b.dataset.open!, b)));
+    $$('[data-open-link]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openProject(a.dataset.openLink!, a); }));
+
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      if (id && document.getElementById('d-' + id)) openProject(id, null);
+    };
+    addEventListener('hashchange', () => { if (!location.hash.slice(1) && current) closeProject(current); else if (!current) fromHash(); });
+    addEventListener('load', fromHash);
+
+    /* ---------- Enlace activo según la sección visible ---------- */
+    const links = $$<HTMLAnchorElement>('[data-nav]');
+    const ids = Array.from(new Set(links.map((l) => l.dataset.nav!)));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) links.forEach((l) => l.setAttribute('aria-current', String(l.dataset.nav === e.target.id)));
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+
+    /* ---------- Animaciones de scroll ---------- */
+    if (!reduce) {
+      scroll(animate('#progress', { transform: ['scaleX(0)', 'scaleX(1)'] }, { ease: 'linear' }));
+
+      const hero = document.getElementById('inicio');
+      const grid = $('[data-parallax]');
+      if (hero && grid) scroll(animate(grid, { transform: ['translateY(0px)', 'translateY(90px)'] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
+
+      inView('[data-reveal]', (el) => {
+        animate(el, { opacity: [0, 1], transform: ['translateY(26px)', 'translateY(0px)'] }, { duration: 0.8, ease });
+        $$('[data-count]', el).forEach((n) => {
+          const target = Number(n.dataset.count);
+          animate(0, target, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => { n.textContent = String(Math.round(v)); } });
+        });
+      }, { margin: '0px 0px -8% 0px' });
+
+      inView('[data-rule]', (el) => {
+        animate(el, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 1.1, ease });
+      });
+    }
+  </script>
+</Base>

@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import type { Content } from '../i18n/types';
+import { email, linkedin, github } from '../i18n/contact';
+
+interface Props { c: Content }
+const { c } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(c.path, site).href;
+const altUrl = new URL(c.altPath, site).href;
+const esUrl = c.lang === 'es' ? canonical : altUrl;
+const enUrl = c.lang === 'en' ? canonical : altUrl;
+const og = new URL('/og.png', site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Carlos Díaz Vásquez',
+  jobTitle: c.hero.role,
+  url: canonical,
+  email: `mailto:${email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Oaxaca', addressCountry: 'MX' },
+  alumniOf: 'Instituto Tecnológico de Oaxaca',
+  sameAs: [github, linkedin],
+};
+---
+<!doctype html>
+<html lang={c.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{c.title}</title>
+    <meta name="description" content={c.description} />
+    <meta name="author" content="Carlos Díaz Vásquez" />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-MX" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Carlos Díaz Vásquez" />
+    <meta property="og:title" content={c.title} />
+    <meta property="og:description" content={c.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={c.ogLocale} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={c.title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (function (d) {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('anim');
+          setTimeout(function () { if (!window.__motion) d.classList.add('anim-fail'); }, 2500);
+        }
+      })(document.documentElement);
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

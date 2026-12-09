@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>CV Carlos Díaz Vásquez</title><link rel="stylesheet" href="cv.css"></head><body>
+<h1>Carlos Díaz Vásquez</h1>
+<p class="c">Oaxaca de Juárez, Oax., México • +52 951 243 8439 • carlosdiazvasquez0406@gmail.com</p>
+<p class="c">linkedin.com/in/carlos-diaz-vasquez-517b97369 • github.com/CarlosDiazzz</p>
+<p class="c">Desarrollador de software junior. Presencial, híbrido o remoto; disponible para reubicarme en cualquier parte de México.</p>
+<h2>PERFIL</h2>
+<p>Desarrollador full stack con una plataforma en producción para un cliente real y proyectos premiados a nivel nacional. Trabajo con Java y Spring Boot, Laravel, Python, React y TypeScript, bases de datos SQL, Docker e integración de inteligencia artificial, con enfoque en seguridad y pruebas automatizadas. 2º lugar nacional en HackaTec – InnovaTecNM 2026 con el reto de Volvo Buses.</p>
+<h2>EDUCACIÓN</h2>
+<div class="row"><b>Instituto Tecnológico de Oaxaca (TecNM) — Ingeniería en Sistemas Computacionales</b><span>Ago. 2022 – Jun. 2027 (esperado)</span></div>
+<ul><li>Reconocimientos: 2º lugar nacional, 3er lugar regional y 1er lugar local, HackaTec – InnovaTecNM 2026.</li></ul>
+<h2>EXPERIENCIA</h2>
+<div class="row"><b>Full Stack Developer (Freelance) — Plataforma de reservas de alquileres vacacionales</b><span>Oaxaca · En producción</span></div>
+<ul>
+<li>Diseñé, desarrollé y desplegué la plataforma en Laravel y React, en producción para un cliente real, con arquitectura preparada para incorporar nuevas propiedades.</li>
+<li>Implementé la sincronización automática de calendarios externos mediante feeds iCal con Laravel Jobs y Supervisor, para evitar la sobre-reserva entre plataformas.</li>
+<li>Configuré el despliegue con Docker y Nginx en VPS y automaticé los correos de confirmación y recordatorio de reserva.</li></ul>
+<h2>PROYECTOS Y COMPETENCIAS</h2>
+<div class="row"><b>Sistema ciberseguro de telemetría para autobuses · Reto Volvo Buses</b><span>HackaTec 2026 · Nov. 2026</span></div>
+<p class="sub">Equipo de 4 · 2º lugar nacional</p>
+<ul>
+<li>Desarrollé los módulos de ingesta, flotas, autenticación y auditoría del backend en Java 21 y Spring Boot con arquitectura hexagonal sobre PostgreSQL/TimescaleDB: cifrado AES-256-GCM de extremo a extremo, protección contra repetición, JWT con MFA (TOTP) y aislamiento de datos por flota.</li>
+<li>Construí el nodo sensor móvil en React Native (Expo) y su puente en Python (FastAPI), con cola sin conexión; en una prueba automatizada con corte de red y celular simulado se recuperaron 32 de 32 muestras, frente a 22 de 32 sin la cola.</li>
+<li>Automaticé la infraestructura con Docker Compose, PKI propia y Mosquitto con TLS 1.3 y mTLS, e integré un modelo de lenguaje local (Ollama) que explica alertas a partir de reglas, sin IA en la nube.</li></ul>
+<div class="row"><b>NutriSaaS: plataforma SaaS para consultorios de nutrición</b><span>Proyecto escolar · Oct.–Dic. 2026</span></div>
+<p class="sub">Proyecto individual</p>
+<ul>
+<li>Desarrollé de forma individual la API REST en Spring Boot (JWT con renovación, roles y límite de intentos), la web en React y la app móvil del paciente en React Native, con notificaciones push.</li>
+<li>Configuré Docker Compose, Caddy y GitHub Actions (CI, pruebas E2E y despliegue con aprobación manual y reversión). 541 pruebas automatizadas en el backend, con 97.6 % de cobertura de líneas.</li></ul>
+<div class="row"><b>BachesITO: plataforma de gestión vial con IA</b><span>HackaTec 2026 · 2026</span></div>
+<p class="sub">Full Stack Developer · 1er lugar etapa local (ITO)</p>
+<ul>
+<li>Construí la API en Laravel (Sanctum) y el frontend en React + Vite para reportes ciudadanos, mapa operativo (Leaflet/OpenStreetMap) y seguimiento de incidencias.</li>
+<li>Integré análisis de imágenes con IA (OpenAI GPT-4o) y un motor de priorización multicriterio (score ponderado + TOPSIS) con escenarios de pesos configurables y exportación a Excel.</li></ul>
+<div class="row"><b>Comalli: SaaS multi-franquicia para restaurantes</b><span>Proyecto académico · Mar.–Abr. 2026</span></div>
+<p class="sub">Equipo</p>
+<ul><li>Diseñé la estructura de base de datos (modificadores, cupones, caja) y el filtro multi-tenant por franquicia y sucursal; construí en Vue 3 + Inertia.js el punto de venta, mesas, recetas, inventario y paneles de administración.</li></ul>
+<div class="row"><b>SIT-CIIT: telemetría de carga para el Corredor Interoceánico</b><span>HackaTec 2026 · Sep. 2026</span></div>
+<p class="sub">Desarrollador principal de la app móvil · 3er lugar regional (Región 5)</p>
+<ul><li>Desarrollé una app en React Native (Expo) que convierte un celular en nodo de telemetría con cola sin conexión, MQTT, control remoto con confirmación (ACK) y alertas por impacto, apertura y exceso de velocidad; colaboré en el backend en Node.js y Fastify.</li></ul>
+<h2>HABILIDADES E IDIOMAS</h2>
+<p class="sk"><b>Backend:</b> Java 21, Spring Boot, Spring Security, Laravel, PHP, Node.js (Fastify), Python (FastAPI), APIs REST</p>
+<p class="sk"><b>Frontend y móvil:</b> React, TypeScript, Vue 3, Inertia.js, Tailwind CSS, React Native (Expo)</p>
+<p class="sk"><b>Datos:</b> SQL, PostgreSQL, TimescaleDB, SQLite, Flyway</p>
+<p class="sk"><b>Seguridad e IoT:</b> JWT y MFA, control de acceso por roles, AES-256-GCM, TLS/mTLS, PKI, MQTT, STRIDE</p>
+<p class="sk"><b>Pruebas e infraestructura:</b> Testcontainers, ArchUnit, Vitest, Jest, PHPUnit, Playwright, Docker Compose, Nginx, Caddy, GitHub Actions, Linux</p>
+<p class="sk"><b>IA:</b> OpenAI API, LLM local (Ollama), TOPSIS, desarrollo asistido por IA (Claude Code), Google AI Essentials</p>
+<p class="sk"><b>Idiomas:</b> Español (nativo); Inglés (intermedio: documentación técnica y comunicación profesional)</p>
+</body></html>

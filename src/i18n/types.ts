@@ -1,0 +1,35 @@
+import type { ImageMetadata } from 'astro';
+
+export type Lang = 'es' | 'en';
+export interface Link { label: string; href: string }
+export interface Shot { src: ImageMetadata; alt: string; caption?: string }
+export interface Project {
+  id: string;
+  name: string;
+  tag: string;
+  what: string;
+  did: string[];
+  result: string;
+  scope?: string;
+  stack: string[];
+  links: Link[];
+  shots: Shot[];
+}
+export interface Content {
+  lang: Lang;
+  htmlLang: string;
+  path: string;
+  altPath: string;
+  title: string;
+  description: string;
+  ogLocale: string;
+  ui: Record<string, string>;
+  hero: { role: string; value: string; meta: string };
+  about: string[];
+  metrics: { value: number; label: string }[];
+  projects: Project[];
+  experience: { role: string; context: string; place: string; status: string; bullets: string[]; note: string };
+  achievements: { place: string; detail: string }[];
+  skills: { group: string; items: string }[];
+  cv: { href: string; file: string };
+}
