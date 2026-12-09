@@ -412,15 +412,20 @@ import TechChip from './TechChip.astro';
     let wantTheme = root.dataset.theme === 'dark' ? 'dark' : 'light';
     function switchTheme(t: string, from: HTMLElement) {
       wantTheme = t;
+      root.classList.add('theme-switching');
+      let ended = false;
+      const endSwitch = () => { if (ended) return; ended = true; setTimeout(() => root.classList.remove('theme-switching'), 60); };
       const apply = () => { applyTheme(wantTheme); try { localStorage.setItem('theme', wantTheme); } catch {} };
       const vt = (document as any).startViewTransition?.bind(document);
-      if (!vt || reduce) { apply(); return; }
+      if (!vt || reduce) { apply(); endSwitch(); return; }
       const r = from.getBoundingClientRect();
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       const maxR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
       const S = (2 * maxR) / 0.7; // diámetro del foco; el borde suave llega al 70 %
       let tr: any;
-      try { tr = vt(apply); } catch { apply(); return; }
+      try { tr = vt(apply); } catch { apply(); endSwitch(); return; }
+      tr.finished?.then(endSwitch, endSwitch);
+      setTimeout(endSwitch, 1600);
       const safety = setTimeout(apply, 450); // si el navegador no ejecuta la transición, el cambio se aplica igual
       tr.updateCallbackDone?.then(() => clearTimeout(safety), () => {});
       tr.ready.then(() => {
@@ -688,12 +693,24 @@ import TechChip from './TechChip.astro';
       const hero = document.getElementById('inicio');
       const grid = $('[data-parallax]');
       if (hero && grid && matchMedia('(pointer: fine)').matches) {
-        let px = 0, py = 0, f = 0;
-        hero.addEventListener('pointermove', (e) => {
-          px = e.clientX; py = e.clientY;
-          if (!f) f = requestAnimationFrame(() => { f = 0; const r = grid.getBoundingClientRect(); grid.style.setProperty('--mx', `${px - r.left}px`); grid.style.setProperty('--my', `${py - r.top}px`); });
-        });
-        hero.addEventListener('pointerleave', () => grid.style.setProperty('--mx', '-999px'));
+        let tx = 0, ty = 0, cx = 0, cy = 0, on = false, f = 0;
+        const draw = () => {
+          f = 0;
+          cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
+          grid.style.setProperty('--mx', `${cx}px`); grid.style.setProperty('--my', `${cy}px`);
+          if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) f = requestAnimationFrame(draw);
+        };
+        // Se escucha en todo el documento: los controles flotantes quedan sobre el hero pero fuera de él en el DOM.
+        document.addEventListener('pointermove', (e) => {
+          const r = hero.getBoundingClientRect();
+          const inside = e.clientY >= r.top && e.clientY <= r.bottom && e.clientX >= r.left && e.clientX <= r.right;
+          const g = grid.getBoundingClientRect();
+          tx = e.clientX - g.left; ty = e.clientY - g.top;
+          if (inside && !on) { cx = tx; cy = ty; grid.style.setProperty('--mx', `${cx}px`); grid.style.setProperty('--my', `${cy}px`); }
+          if (inside !== on) { on = inside; grid.style.setProperty('--ga', on ? '1' : '0'); }
+          if (on && !f) f = requestAnimationFrame(draw);
+        }, { passive: true });
+        document.documentElement.addEventListener('pointerleave', () => { on = false; grid.style.setProperty('--ga', '0'); });
       }
       if (hero && grid) scroll(animate(grid, { transform: ['translateY(0px)', 'translateY(90px)'] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
 
