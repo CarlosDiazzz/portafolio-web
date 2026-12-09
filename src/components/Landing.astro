@@ -407,11 +407,23 @@ import TechChip from './TechChip.astro';
       tbtns.forEach((b) => b.setAttribute('aria-label', (t === 'dark' ? b.dataset.labelLight : b.dataset.labelDark) || ''));
     };
     applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
-    tbtns.forEach((b) => b.addEventListener('click', () => {
-      const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      applyTheme(t);
-      try { localStorage.setItem('theme', t); } catch {}
-    }));
+    function switchTheme(t: string, from: HTMLElement) {
+      const run = () => { applyTheme(t); try { localStorage.setItem('theme', t); } catch {} };
+      const vt = (document as any).startViewTransition?.bind(document);
+      if (!vt || reduce) { run(); return; }
+      const r = from.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const maxR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const S = (2 * maxR) / 0.7; // diámetro del foco; el borde suave llega al 70 %
+      const tr = vt(run);
+      tr.ready.then(() => {
+        root.animate(
+          { maskSize: ['0px 0px', `${S}px ${S}px`], maskPosition: [`${x}px ${y}px`, `${x - S / 2}px ${y - S / 2}px`] } as any,
+          { duration: 1000, easing: 'cubic-bezier(.3, .7, .2, 1)', pseudoElement: '::view-transition-new(root)' },
+        );
+      }).catch(() => {});
+    }
+    tbtns.forEach((b) => b.addEventListener('click', () => switchTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', b)));
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
       try { if (localStorage.getItem('theme')) return; } catch {}
       applyTheme(e.matches ? 'dark' : 'light');
@@ -667,6 +679,14 @@ import TechChip from './TechChip.astro';
 
       const hero = document.getElementById('inicio');
       const grid = $('[data-parallax]');
+      if (hero && grid && matchMedia('(pointer: fine)').matches) {
+        let px = 0, py = 0, f = 0;
+        hero.addEventListener('pointermove', (e) => {
+          px = e.clientX; py = e.clientY;
+          if (!f) f = requestAnimationFrame(() => { f = 0; const r = grid.getBoundingClientRect(); grid.style.setProperty('--mx', `${px - r.left}px`); grid.style.setProperty('--my', `${py - r.top}px`); });
+        });
+        hero.addEventListener('pointerleave', () => grid.style.setProperty('--mx', '-999px'));
+      }
       if (hero && grid) scroll(animate(grid, { transform: ['translateY(0px)', 'translateY(90px)'] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
 
       const wait = root.classList.contains('intro2') ? 800 : 0;
