@@ -21,6 +21,8 @@ const mono = 'font-mono text-xs uppercase tracking-[0.18em]';
 const label = `${mono} text-muted`;
 const ulink = 'underline decoration-1 underline-offset-4 decoration-line hover:decoration-accent hover:text-accent';
 const [lead, ...restAbout] = c.about;
+import Emblem from './Emblem.astro';
+import TechChip from './TechChip.astro';
 ---
 <Base c={c}>
   <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg">{u.skip}</a>
@@ -48,32 +50,32 @@ const [lead, ...restAbout] = c.about;
   </header>
 
   <!-- Navegación lateral (escritorio): estilo documentación, con línea que se llena al hacer scroll -->
-  <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-line bg-paper px-7 py-8 lg:flex">
-    <div>
-      <a href="#inicio" class="flex items-center gap-3" aria-label="Carlos Díaz Vásquez">
-        <span aria-hidden="true" class="grid size-9 place-items-center bg-ink font-mono text-xs font-medium text-paper">CD</span>
+  <aside id="sidenav" class="pointer-events-none fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between px-8 py-9 lg:flex">
+    <div class="pointer-events-auto">
+      <a href="#inicio" data-sb class="sb flex items-center gap-3">
+        <span aria-hidden="true" class="sb-mark grid size-9 place-items-center bg-ink font-mono text-xs font-medium text-paper">CD</span>
         <span class="text-sm font-semibold leading-tight">Carlos<br />Díaz Vásquez</span>
       </a>
-      <nav aria-label={u.nav} class="mt-14">
-        <ul class="relative border-l border-line">
-          <li aria-hidden="true" class="pointer-events-none absolute -left-px inset-y-0 w-px"><span id="progress-v" class="absolute inset-0 origin-top scale-y-0 bg-accent"></span></li>
+      <nav aria-label={u.nav} class="mt-16">
+        <ul class="relative">
+          <li aria-hidden="true" class="pointer-events-none absolute left-0 inset-y-0 w-px"><span id="progress-v" class="absolute inset-0 origin-top scale-y-0 bg-[#4f83f0]"></span></li>
           {nav.map(([id, text, n]) => (
-            <li><a href={`#${id}`} data-nav={id} class="-ml-px flex min-h-10 items-center gap-3 border-l-2 border-transparent pl-5 text-sm text-muted transition-colors hover:border-line hover:text-ink aria-[current=true]:border-ink aria-[current=true]:font-semibold aria-[current=true]:text-ink">
-              <span class="font-mono text-[11px] text-accent">{n}</span>{text}</a></li>
+            <li><a href={`#${id}`} data-nav={id} data-sb class="sb sb-item flex min-h-10 items-center gap-3 border-l-2 border-transparent pl-5 text-sm transition-colors aria-[current=true]:font-semibold">
+              <span class="font-mono text-[11px]">{n}</span>{text}</a></li>
           ))}
         </ul>
       </nav>
     </div>
-    <div class="space-y-3">
-      <a href={c.cv.href} download={c.cv.file} class="flex min-h-11 items-center justify-between border border-line px-4 text-sm font-medium hover:border-ink">{u.btnCv}<span class="arrow" aria-hidden="true">↓</span></a>
+    <div class="pointer-events-auto space-y-3">
+      <a href={c.cv.href} download={c.cv.file} data-sb class="sb sb-btn flex min-h-11 items-center justify-between border px-4 text-sm font-medium">{u.btnCv}<span class="arrow" aria-hidden="true">↓</span></a>
       <div class="flex gap-2">
-        <button type="button" data-theme-toggle data-label-dark={u.themeToDark} data-label-light={u.themeToLight} aria-label={u.themeToDark}
-          class="inline-flex size-11 items-center justify-center border border-line hover:border-ink">
+        <button type="button" data-sb data-theme-toggle data-label-dark={u.themeToDark} data-label-light={u.themeToLight} aria-label={u.themeToDark}
+          class="sb sb-btn inline-flex size-11 items-center justify-center border">
           <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
           <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <a href={c.altPath} hreflang={c.lang === 'es' ? 'en' : 'es-MX'} lang={c.lang === 'es' ? 'en' : 'es'} aria-label={u.langLabel}
-           class="inline-flex min-h-11 flex-1 items-center justify-center border border-line px-3 font-mono text-xs font-medium tracking-widest hover:border-ink">
+        <a href={c.altPath} hreflang={c.lang === 'es' ? 'en' : 'es-MX'} lang={c.lang === 'es' ? 'en' : 'es'} aria-label={u.langLabel} data-sb
+           class="sb sb-btn inline-flex min-h-11 flex-1 items-center justify-center border px-3 font-mono text-xs font-medium tracking-widest">
           <span aria-hidden="true">{u.langCode}</span>
         </a>
       </div>
@@ -90,9 +92,9 @@ const [lead, ...restAbout] = c.about;
     </ul>
   </nav>
 
-  <main id="contenido" class="pb-12 lg:pb-0 lg:pl-64">
+  <main id="contenido" class="pb-12 lg:pb-0">
     <!-- HERO -->
-    <section id="inicio" class="relative isolate overflow-hidden pt-16 lg:pt-0">
+    <section id="inicio" class="relative isolate overflow-hidden pt-16 lg:pl-64 lg:pt-0">
       <div class="hero-grid absolute inset-0 -z-10" data-parallax aria-hidden="true"></div>
       <div class={`${wrap} flex min-h-[calc(100svh-4rem)] flex-col lg:min-h-svh justify-between pt-16 sm:pt-24`}>
         <div>
@@ -125,7 +127,7 @@ const [lead, ...restAbout] = c.about;
     </section>
 
     <!-- 01 SOBRE MÍ -->
-    <section id="sobre-mi" aria-labelledby="h-about" class="py-20 sm:py-28">
+    <section id="sobre-mi" aria-labelledby="h-about" class="lg:pl-64 py-20 sm:py-28">
       <div class={wrap}>
         <div class="mb-12 flex items-center gap-4"><span class="font-mono text-xs text-accent">01</span><h2 id="h-about" class={`${mono} font-medium`}>{u.about}</h2><div data-rule class="h-px flex-1 bg-line"></div></div>
         <div class="grid gap-10 lg:grid-cols-12">
@@ -138,7 +140,7 @@ const [lead, ...restAbout] = c.about;
     </section>
 
     <!-- 02 PROYECTOS -->
-    <section id="proyectos" aria-labelledby="h-projects" class="border-t border-line py-20 sm:py-28">
+    <section id="proyectos" aria-labelledby="h-projects" class="lg:pl-64 border-t border-line py-20 sm:py-28">
       <div class={wrap}>
         <div class="mb-6 flex items-center gap-4"><span class="font-mono text-xs text-accent">02</span><h2 id="h-projects" class={`${mono} font-medium`}>{u.projects}</h2><div data-rule class="h-px flex-1 bg-line"></div></div>
         <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
@@ -170,11 +172,14 @@ const [lead, ...restAbout] = c.about;
                   )}
                 </div>
                 <div class="flex flex-1 flex-col p-5 sm:p-6">
-                  <p class={`${label} leading-relaxed`} id={`cd-${p.id}`}>{p.tag}</p>
+                  <div class="flex items-start gap-3">
+                    <span class="grid size-10 shrink-0 place-items-center border border-line text-ink transition-colors group-hover:border-accent group-hover:text-accent"><Emblem id={p.id} size={20} /></span>
+                    <p class={`${label} leading-relaxed`} id={`cd-${p.id}`}>{p.tag}</p>
+                  </div>
                   <h3 id={`ct-${p.id}`} class="mt-3 text-xl font-semibold leading-tight tracking-tight sm:text-2xl">{p.name}</h3>
                   <p class="mt-3 line-clamp-3 text-muted">{p.what}</p>
                   <ul class="mt-4 flex flex-wrap gap-1.5" aria-hidden="true">
-                    {p.stack.slice(0, 4).map((t) => <li class="border border-line px-2 py-0.5 font-mono text-[11px]">{t}</li>)}
+                    {p.stack.slice(0, 4).map((t) => <li><TechChip label={t} /></li>)}
                     {p.stack.length > 4 && <li class="px-1 py-0.5 font-mono text-[11px] text-muted">+{p.stack.length - 4}</li>}
                   </ul>
                   <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-accent">{u.open}<span class="arrow" aria-hidden="true">↗</span></span>
@@ -187,7 +192,7 @@ const [lead, ...restAbout] = c.about;
     </section>
 
     <!-- 03 EXPERIENCIA (banda oscura) -->
-    <section id="experiencia" aria-labelledby="h-exp" class="band bg-band py-20 text-band-fg sm:py-28">
+    <section id="experiencia" aria-labelledby="h-exp" class="lg:pl-64 band bg-band py-20 text-band-fg sm:py-28">
       <div class={wrap}>
         <div class="mb-12 flex items-center gap-4"><span class="font-mono text-xs text-band-accent">03</span><h2 id="h-exp" class={`${mono} font-medium`}>{u.experience}</h2><div data-rule class="h-px flex-1 bg-band-line"></div></div>
         <div class="grid gap-10 lg:grid-cols-12">
@@ -213,7 +218,7 @@ const [lead, ...restAbout] = c.about;
     </section>
 
     <!-- 04 LOGROS -->
-    <section id="logros" aria-labelledby="h-ach" class="py-20 sm:py-28">
+    <section id="logros" aria-labelledby="h-ach" class="lg:pl-64 py-20 sm:py-28">
       <div class={wrap}>
         <div class="mb-12 flex items-center gap-4"><span class="font-mono text-xs text-accent">04</span><h2 id="h-ach" class={`${mono} font-medium`}>{u.achievements}</h2><div data-rule class="h-px flex-1 bg-line"></div></div>
         <ul class="grid gap-4 md:grid-cols-3">
@@ -231,7 +236,7 @@ const [lead, ...restAbout] = c.about;
     </section>
 
     <!-- 05 HABILIDADES -->
-    <section id="habilidades" aria-labelledby="h-skills" class="border-t border-line py-20 sm:py-28">
+    <section id="habilidades" aria-labelledby="h-skills" class="lg:pl-64 border-t border-line py-20 sm:py-28">
       <div class={wrap}>
         <div class="mb-6 flex items-center gap-4"><span class="font-mono text-xs text-accent">05</span><h2 id="h-skills" class={`${mono} font-medium`}>{u.skills}</h2><div data-rule class="h-px flex-1 bg-line"></div></div>
         <p data-reveal class="mb-12 max-w-2xl text-lg text-muted">{u.skillsIntro}</p>
@@ -249,7 +254,7 @@ const [lead, ...restAbout] = c.about;
     </section>
 
     <!-- 06 CONTACTO (banda oscura) -->
-    <section id="contacto" aria-labelledby="h-contact" class="band bg-band py-20 text-band-fg sm:py-28">
+    <section id="contacto" aria-labelledby="h-contact" class="lg:pl-64 band bg-band py-20 text-band-fg sm:py-28">
       <div class={wrap}>
         <div class="mb-12 flex items-center gap-4"><span class="font-mono text-xs text-band-accent">06</span><h2 id="h-contact" class={`${mono} font-medium`}>{u.contact}</h2><div data-rule class="h-px flex-1 bg-band-line"></div></div>
         <p data-reveal class="max-w-3xl text-3xl font-light leading-tight tracking-tight sm:text-5xl">{u.contactLead}</p>
@@ -310,9 +315,21 @@ const [lead, ...restAbout] = c.about;
             )}
 
             <div class="px-5 py-10 sm:px-10 sm:py-14">
-              <p data-stagger class={`${label} leading-relaxed`}>{p.tag}</p>
-              <h2 id={`dt-${p.id}`} data-stagger class="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{p.name}</h2>
+              <div data-stagger class="flex items-start gap-4">
+                <span class="grid size-14 shrink-0 place-items-center border border-line bg-card text-accent"><Emblem id={p.id} size={30} /></span>
+                <p class={`${label} pt-1 leading-relaxed`}>{p.tag}</p>
+              </div>
+              <h2 id={`dt-${p.id}`} data-stagger class="mt-6 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{p.name}</h2>
               <p data-stagger class="mt-6 max-w-3xl text-xl leading-snug text-muted sm:text-2xl">{p.what}</p>
+
+              <dl data-stagger class="mt-10 grid border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
+                {p.highlights.map((h) => (
+                  <div class="px-0 py-5 sm:px-6 sm:first:pl-0">
+                    <dt class="font-mono text-2xl font-semibold tracking-tight text-ink sm:text-[1.7rem]">{h.value}</dt>
+                    <dd class="mt-1.5 text-sm leading-snug text-muted">{h.label}</dd>
+                  </div>
+                ))}
+              </dl>
 
               <div class="mt-12 grid gap-12 lg:grid-cols-12">
                 <div data-stagger class="lg:col-span-7">
@@ -337,7 +354,7 @@ const [lead, ...restAbout] = c.about;
                   <div data-stagger>
                     <h3 class={label}>{u.stack}</h3>
                     <ul class="mt-3 flex flex-wrap gap-1.5">
-                      {p.stack.map((t) => <li class="border border-line bg-card px-2.5 py-1 font-mono text-[11px]">{t}</li>)}
+                      {p.stack.map((t) => <li data-chip-item><TechChip label={t} size="md" /></li>)}
                     </ul>
                   </div>
                   <div data-stagger>
@@ -510,6 +527,8 @@ const [lead, ...restAbout] = c.about;
         animate(back, { opacity: [0, 1] }, { duration: 0.4 });
         animate(panel, { opacity: [0, 1], transform: ['translateY(56px) scale(0.92)', 'translateY(0px) scale(1)'] }, { duration: 0.6, ease });
         animate($$('[data-stagger]', d), { opacity: [0, 1], transform: ['translateY(22px)', 'translateY(0px)'] }, { delay: stagger(0.07, { startDelay: 0.28 }), duration: 0.7, ease });
+        animate($$('[data-emblem] [data-draw]', d), { pathLength: [0, 1] }, { delay: stagger(0.09, { startDelay: 0.4 }), duration: 0.9, ease });
+        animate($$('[data-chip-item]', d), { opacity: [0, 1], transform: ['translateY(10px) scale(0.94)', 'translateY(0px) scale(1)'] }, { delay: stagger(0.045, { startDelay: 0.75 }), duration: 0.5, ease });
       }
       modalCarousel(d)?.start();
     }
@@ -557,6 +576,23 @@ const [lead, ...restAbout] = c.about;
     addEventListener('hashchange', () => { if (!location.hash.slice(1) && current) closeProject(current); else if (!current) fromHash(); });
     addEventListener('load', fromHash);
 
+    /* ---------- Lateral: cada elemento adopta la tinta de lo que tiene detrás (banda oscura o página) ---------- */
+    const sbEls = $$('[data-sb]');
+    const bands = $$('.band');
+    let sbTick = false;
+    const sbUpdate = () => {
+      sbTick = false;
+      const rs = bands.map((b) => b.getBoundingClientRect());
+      sbEls.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const y = r.top + r.height / 2;
+        el.toggleAttribute('data-dark', rs.some((b) => y >= b.top && y <= b.bottom));
+      });
+    };
+    addEventListener('scroll', () => { if (!sbTick) { sbTick = true; requestAnimationFrame(sbUpdate); } }, { passive: true });
+    addEventListener('resize', sbUpdate);
+    sbUpdate();
+
     /* ---------- Enlace activo según la sección visible ---------- */
     const links = $$<HTMLAnchorElement>('[data-nav]');
     const ids = Array.from(new Set(links.map((l) => l.dataset.nav!)));
@@ -579,6 +615,7 @@ const [lead, ...restAbout] = c.about;
       const wait = root.classList.contains('intro2') ? 800 : 0;
       setTimeout(() => inView('[data-reveal]', (el) => {
         animate(el, { opacity: [0, 1], transform: ['translateY(26px)', 'translateY(0px)'] }, { duration: 0.8, ease });
+        animate($$('[data-emblem] [data-draw]', el), { pathLength: [0, 1] }, { delay: stagger(0.08, { startDelay: 0.25 }), duration: 0.9, ease });
         $$('[data-count]', el).forEach((n) => {
           const target = Number(n.dataset.count);
           animate(0, target, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => { n.textContent = String(Math.round(v)); } });

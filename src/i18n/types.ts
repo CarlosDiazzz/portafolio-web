@@ -11,6 +11,7 @@ export interface Project {
   did: string[];
   result: string;
   scope?: string;
+  highlights: { value: string; label: string }[];
   stack: string[];
   links: Link[];
   shots: Shot[];

@@ -1,0 +1,14 @@
+---
+import { techIcons } from '../i18n/tech';
+const { label, size = 'sm' } = Astro.props as { label: string; size?: 'sm' | 'md' };
+const icons = techIcons(label);
+const px = size === 'md' ? 16 : 13;
+---
+<span data-chip class:list={['inline-flex items-center gap-2 border border-line font-mono', size === 'md' ? 'bg-card px-2.5 py-1.5 text-[11.5px]' : 'px-2 py-1 text-[11px]']}>
+  {icons.length > 0 ? icons.map((i) => (
+    <svg width={px} height={px} viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true" class="shrink-0 opacity-80"><path d={i.path} /></svg>
+  )) : (
+    <svg width={px} height={px} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 opacity-60"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12" /></svg>
+  )}
+  {label}
+</span>

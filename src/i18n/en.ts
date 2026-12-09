@@ -106,6 +106,11 @@ export const en: Content = {
         'In an automated test with a network cut and a simulated phone, 32 of 32 samples were recovered, versus 22 of 32 without the queue.',
       scope:
         'The CAN bus and the fleet are simulated; there was no real bus or hardware. The remaining modules were team work.',
+      highlights: [
+        { value: '32 / 32', label: 'samples recovered after a network cut, versus 22 / 32 without the queue' },
+        { value: 'AES-256-GCM', label: 'end-to-end encryption, with JWT and MFA (TOTP)' },
+        { value: '2nd place', label: 'national · HackaTec 2026 · team of 4' },
+      ],
       stack: ['Java 21', 'Spring Boot', 'PostgreSQL/TimescaleDB', 'React Native (Expo)', 'FastAPI', 'Docker Compose', 'Mosquitto', 'Ollama'],
       links: [{ label: 'Mobile app and bridge (volvoApp)', href: `${gh}/volvoApp` }],
       shots: [{ src: volvoAud, alt: 'Dashboard audit screen: 414 verified records in an intact hash chain, with a table of successful and failed sign-ins.' }],
@@ -126,6 +131,11 @@ export const en: Content = {
         'Two repositories, back and front, with 46 of 48 and 70 of 70 commits mine. 17 test files in the backend (endpoint authorization, availability, enums, administrators).',
       scope:
         'Client code: repositories are private. The codebase is being refactored and migrated.',
+      highlights: [
+        { value: '46 / 48 · 70 / 70', label: 'of the commits are mine in the backend and the frontend' },
+        { value: '17', label: 'test files in the backend' },
+        { value: '8 + 9', label: 'authorization policies and domain enums' },
+      ],
       stack: ['Laravel 12', 'PHP 8.2', 'PostgreSQL 16', 'React 19', 'Vite', 'react-i18next', 'Docker', 'Nginx', 'Supervisor', 'GitHub Actions'],
       links: [],
       shots: [
@@ -146,6 +156,11 @@ export const en: Content = {
       ],
       result: '541 automated backend tests with 97.6% line coverage (version 0.3.0).',
       scope: 'Demo data only; no public demo. Push notification delivery on a physical phone has not been verified.',
+      highlights: [
+        { value: '541', label: 'automated backend tests (v0.3.0)' },
+        { value: '97.6 %', label: 'line coverage' },
+        { value: '4', label: 'repositories: backend, web, mobile and infrastructure' },
+      ],
       stack: ['Java 17', 'Spring Boot 3', 'PostgreSQL', 'Flyway', 'React', 'React Native (Expo)', 'Testcontainers', 'Playwright', 'Docker', 'GitHub Actions'],
       links: [
         { label: 'Backend', href: `${gh}/nutrisaas-backend` },
@@ -170,6 +185,11 @@ export const en: Content = {
         'ETL process to clean reports, anomaly logging and a 5-sheet Excel export.',
       ],
       result: '69 of the 87 commits in the government-panel repository are mine.',
+      highlights: [
+        { value: '69 / 87', label: 'commits are mine in the government panel' },
+        { value: 'TOPSIS', label: 'multi-criteria prioritization with weights that sum to 100' },
+        { value: '1st place', label: 'local stage (ITO) · HackaTec 2026' },
+      ],
       stack: ['Laravel', 'Sanctum', 'React', 'Vite', 'Tailwind CSS', 'Leaflet', 'OpenAI API', 'SQLite'],
       links: [
         { label: 'Government panel', href: `${gh}/bachesito-gobierno` },
@@ -192,6 +212,11 @@ export const en: Content = {
         'Automatic refresh (polling) on operational views.',
       ],
       result: 'According to git blame, about 7,400 of the current 23,000 lines are mine (32%), mostly frontend.',
+      highlights: [
+        { value: '32 %', label: 'of the current lines are mine (≈ 7,400 of 23,000)' },
+        { value: 'Multi-tenant', label: 'data isolation per franchise and branch' },
+        { value: 'POS', label: 'point of sale, tables, recipes and inventory' },
+      ],
       stack: ['Laravel 12', 'Vue 3', 'Inertia.js', 'Tailwind CSS', 'Sanctum', 'PHPUnit'],
       links: [],
       shots: [
@@ -210,6 +235,11 @@ export const en: Content = {
         'Part of the backend in Node.js, Fastify and TypeScript (hexagonal architecture, PostgreSQL).',
       ],
       result: '29 of 43 commits in the mobile app and 16 of 28 in the backend are mine.',
+      highlights: [
+        { value: '29 / 43', label: 'commits are mine in the mobile app' },
+        { value: '16 / 28', label: 'commits are mine in the backend' },
+        { value: '3rd place', label: 'regional (Region 5) · HackaTec 2026' },
+      ],
       stack: ['React Native (Expo)', 'TypeScript', 'MQTT', 'Fastify', 'PostgreSQL/TimescaleDB', 'Docker Compose'],
       links: [
         { label: 'Mobile app', href: `${gh}/sit-ciit-mobile` },

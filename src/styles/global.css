@@ -90,3 +90,17 @@ html.intro2 #intro2 { display: block; position: fixed; inset: 0; z-index: 100; p
 @keyframes split-fade { to { opacity: 0; } }
 @keyframes intro2-end { to { visibility: hidden; pointer-events: none; } }
 html.intro2 .rise { animation-delay: calc(.8s + var(--i, 0) * 90ms); }
+
+[data-chip] { transition: border-color .2s, transform .25s cubic-bezier(.22, 1, .36, 1); }
+[data-chip]:hover { border-color: var(--color-ink); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { [data-chip]:hover { transform: none; } }
+
+/* Lateral: tinta según el fondo que tenga detrás */
+.sb { --sb-fg: var(--color-ink); --sb-mute: var(--color-muted); --sb-line: var(--color-line); --sb-edge: var(--color-line); color: var(--sb-fg); transition: color .3s, border-color .3s, background-color .3s; }
+.sb[data-dark] { --sb-fg: var(--color-band-fg); --sb-mute: var(--color-band-muted); --sb-line: var(--color-band-line); --sb-edge: var(--color-band-muted); }
+.sb-item { color: var(--sb-mute); box-shadow: inset 1px 0 0 var(--sb-line); }
+.sb-item:hover { color: var(--sb-fg); }
+.sb-item[aria-current='true'] { color: var(--sb-fg); border-left-color: var(--sb-fg); box-shadow: none; }
+.sb-btn { border-color: var(--sb-edge); }
+.sb-btn:hover { border-color: var(--sb-fg); }
+.sb[data-dark] .sb-mark { background: var(--color-band-fg); color: var(--color-band); }
