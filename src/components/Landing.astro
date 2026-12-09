@@ -190,7 +190,7 @@ import { techIcons } from '../i18n/tech';
               class="inline-flex min-h-11 items-center border border-line px-4 font-mono text-xs uppercase tracking-[0.14em] transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">{t}</button>
           ))}
         </div>
-        <ul class="grid gap-6 md:grid-cols-2" id="project-list">
+        <ul class="grid grid-cols-1 gap-6 md:grid-cols-2" id="project-list">
           {c.projects.map((p, i) => (
             <li data-reveal data-cat={cats[p.id] ?? ''}>
               <button type="button" data-open={p.id} aria-haspopup="dialog" aria-labelledby={`ct-${p.id}`} aria-describedby={`cd-${p.id}`}
