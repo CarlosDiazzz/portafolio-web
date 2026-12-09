@@ -40,7 +40,6 @@ export const es: Content = {
     about: 'Sobre mí',
     projects: 'Proyectos',
     projectsIntro: 'Seis proyectos. Abre cada uno para ver el detalle: qué hice yo, qué hizo el equipo, resultados y repositorios.',
-    available: 'Disponible',
     filters: 'Filtrar proyectos',
     fAll: 'Todos',
     fMobile: 'Móvil',

@@ -80,7 +80,6 @@ import { techIcons } from '../i18n/tech';
 
   <!-- Controles flotantes (escritorio): arriba a la derecha, bajan con la página -->
   <div id="topctl" data-sb class="sb topctl pointer-events-auto fixed right-6 top-5 z-40 hidden items-center gap-2 lg:flex">
-    <a href="#contacto" class="sb-btn avail inline-flex min-h-11 items-center gap-2 border px-3.5 text-sm font-medium"><span class="avail-dot" aria-hidden="true"></span>{u.available}</a>
     <a href={c.cv.href} download={c.cv.file} class="sb-btn cv-btn inline-flex min-h-11 items-center border px-4 text-sm font-medium"><span class="cv-label">{u.btnCv}</span><span class="arrow" aria-hidden="true">↓</span></a>
     <button type="button" data-theme-toggle data-label-dark={u.themeToDark} data-label-light={u.themeToLight} aria-label={u.themeToDark}
       class="sb-btn inline-flex size-11 items-center justify-center border">
