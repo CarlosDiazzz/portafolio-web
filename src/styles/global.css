@@ -159,3 +159,60 @@ html.motion-paused .marquee-track { animation-play-state: paused; }
 html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 
 [data-cat][hidden] { display: none; }
+
+
+/* ---------- Proyectos como barras de color ---------- */
+.bars { display: flex; flex-direction: column; gap: .5rem; }
+.bar-item[hidden] { display: none; }
+.bar { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: .5rem; width: 100%; min-height: 10rem; padding: 1.25rem; overflow: hidden; text-align: left; color: var(--pf); isolation: isolate; }
+.bar-fill { position: absolute; inset: 0; background: var(--pc); z-index: -2; }
+.bar-shot { display: none; }
+.bar-top { display: flex; justify-content: space-between; align-items: center; }
+.bar-name { grid-row: 3; font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
+.bar-tag { grid-row: 4; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+
+@media (min-width: 1024px) {
+  .bars { flex-direction: row; gap: 0; height: min(76vh, 42rem); }
+  .bar-item { flex: 1 1 0; min-width: 0; transition: flex-grow .6s cubic-bezier(.76,0,.24,1); animation: bar-float calc(7s + var(--i) * .9s) ease-in-out calc(var(--i) * -1.7s) infinite alternate; }
+  /* alturas distintas, como una composición abstracta */
+  .bar-item:nth-child(1) { padding: 0 0 22% ; } .bar-item:nth-child(2) { padding: 0 0 8%; }
+  .bar-item:nth-child(3) { padding: 12% 0 0; }   .bar-item:nth-child(4) { padding: 9% 0 11%; }
+  .bar-item:nth-child(5) { padding: 3% 0 3%; }   .bar-item:nth-child(6) { padding: 20% 0 0; }
+  .bar { height: 100%; min-height: 0; }
+  .bar-name { writing-mode: vertical-rl; rotate: 180deg; justify-self: start; font-size: 1.15rem; max-height: 100%; overflow: hidden; }
+  .bar-tag { display: none; }
+  .bar-item:hover, .bar-item:focus-within { flex-grow: 3.4; z-index: 1; }
+  .bar-item:hover .bar-name, .bar-item:focus-within .bar-name { writing-mode: horizontal-tb; rotate: none; font-size: 1.5rem; }
+  .bar-item:hover .bar-tag, .bar-item:focus-within .bar-tag { display: block; }
+  .bar-shot { display: block; position: absolute; z-index: -1; left: 1.25rem; right: 1.25rem; top: 4rem; height: 48%; overflow: hidden; opacity: 0; translate: 0 18px; transition: opacity .35s, translate .5s; }
+  .bar-item:hover .bar-shot, .bar-item:focus-within .bar-shot { opacity: 1; translate: 0 0; transition-delay: .15s; }
+}
+@keyframes bar-float { from { translate: 0 -10px; } to { translate: 0 10px; } }
+html.motion-paused .bar-item { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .bar-item { animation: none; transition: none; } }
+
+/* ---------- Proyecto a pantalla completa ---------- */
+.full { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--color-paper); }
+.full-head { display: flex; align-items: center; gap: 1.5rem; justify-content: space-between; padding: .75rem 1.25rem; border-bottom: 1px solid var(--color-line); }
+.full-progress { flex: 1; height: 2px; background: var(--color-line); overflow: hidden; }
+.full-progress i { display: block; height: 100%; background: var(--pc); transform: scaleX(0); transform-origin: left; }
+.track { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.pane { margin: 0; padding: 2rem 1.25rem; }
+.pane-cover, .pane-next { background: var(--pc); color: var(--pf); }
+.pane-cover { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+.pane-title { font-size: clamp(2.25rem, 6vw, 5.5rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+.pane-next { min-height: 18rem; }
+.shot-img { display: block; width: 100%; height: auto; border: 1px solid var(--color-line); background: var(--color-card); }
+@media (min-width: 1024px) {
+  .track { display: flex; overflow-x: auto; overflow-y: hidden; }
+  .pane { flex: 0 0 auto; height: 100%; overflow-y: auto; padding: 3rem; }
+  .pane-cover { width: 62vw; }
+  .pane-narrow { width: 26rem; align-content: center; display: grid; }
+  .pane-shot { display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
+  .shot-img { width: auto; max-width: 74vw; max-height: calc(100% - 3rem); object-fit: contain; }
+  .pane-text { width: 34rem; }
+  .pane-next { width: 40vw; }
+  .pane-hint { align-self: flex-end; font-size: 2rem; }
+}
+.bars:hover .bar-item, .bars:focus-within .bar-item { animation-play-state: paused; }
+@media (max-width: 1023px) { .pane-hint { display: none; } }
