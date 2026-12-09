@@ -100,3 +100,17 @@ html.intro #intro {
 @keyframes intro-out { 0% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; } }
 /* El hero espera a que la cortina suba. */
 html.intro .rise { animation-delay: calc(1.65s + var(--i, 0) * 90ms); }
+
+/* Intro 2: telón partido (línea vertical y dos mitades que se abren). */
+#intro2 { display: none; }
+html.intro2 #intro2 { display: block; position: fixed; inset: 0; z-index: 100; pointer-events: all; animation: intro2-end 0s linear 1.45s forwards; }
+.split-l, .split-r { position: absolute; top: 0; bottom: 0; width: 50.2%; background: #0c0d0f; }
+.split-l { left: 0; animation: split-l .85s cubic-bezier(.76, 0, .24, 1) .6s forwards; }
+.split-r { right: 0; animation: split-r .85s cubic-bezier(.76, 0, .24, 1) .6s forwards; }
+.split-line { position: absolute; left: calc(50% - .5px); top: 0; bottom: 0; width: 1px; background: #7aa7ff; transform: scaleY(0); animation: split-line .55s cubic-bezier(.65, 0, .35, 1) .05s forwards, split-fade .3s ease .6s forwards; }
+@keyframes split-l { to { transform: translateX(-100%); } }
+@keyframes split-r { to { transform: translateX(100%); } }
+@keyframes split-line { to { transform: scaleY(1); } }
+@keyframes split-fade { to { opacity: 0; } }
+@keyframes intro2-end { to { visibility: hidden; pointer-events: none; } }
+html.intro2 .rise { animation-delay: calc(.8s + var(--i, 0) * 90ms); }

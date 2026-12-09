@@ -550,7 +550,7 @@ const [lead, ...restAbout] = c.about;
       const grid = $('[data-parallax]');
       if (hero && grid) scroll(animate(grid, { transform: ['translateY(0px)', 'translateY(90px)'] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
 
-      const wait = root.classList.contains('intro') ? 1500 : 0;
+      const wait = root.classList.contains('intro') ? 1500 : root.classList.contains('intro2') ? 800 : 0;
       setTimeout(() => inView('[data-reveal]', (el) => {
         animate(el, { opacity: [0, 1], transform: ['translateY(26px)', 'translateY(0px)'] }, { duration: 0.8, ease });
         $$('[data-count]', el).forEach((n) => {
