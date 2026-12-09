@@ -431,7 +431,7 @@ import TechChip from './TechChip.astro';
       tr.ready.then(() => {
         root.animate(
           { maskSize: ['0px 0px', `${S}px ${S}px`], maskPosition: [`${x}px ${y}px`, `${x - S / 2}px ${y - S / 2}px`] } as any,
-          { duration: 1000, easing: 'cubic-bezier(.3, .7, .2, 1)', pseudoElement: '::view-transition-new(root)' },
+          { duration: 800, easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'forwards', pseudoElement: '::view-transition-new(root)' },
         );
       }).catch(() => {});
     }

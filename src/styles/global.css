@@ -148,7 +148,7 @@ html.motion-paused .marquee-track { animation-play-state: paused; }
 ::view-transition, ::view-transition-group(root), ::view-transition-image-pair(root) { pointer-events: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; -webkit-mask: radial-gradient(circle at center, #000 55%, transparent 70%) no-repeat; mask: radial-gradient(circle at center, #000 55%, transparent 70%) no-repeat; }
+::view-transition-new(root) { z-index: 2; -webkit-mask: radial-gradient(circle at center, #000 55%, transparent 70%) 0 0 / 0 0 no-repeat; mask: radial-gradient(circle at center, #000 55%, transparent 70%) 0 0 / 0 0 no-repeat; }
 
 /* Durante el cambio de tema no hay transiciones: el aspecto nuevo debe aparecer completo, sin desvanecerse desde el viejo */
 html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
