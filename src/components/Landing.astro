@@ -407,15 +407,22 @@ import TechChip from './TechChip.astro';
       tbtns.forEach((b) => b.setAttribute('aria-label', (t === 'dark' ? b.dataset.labelLight : b.dataset.labelDark) || ''));
     };
     applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+    // El tema deseado se guarda aparte: cada clic alterna respecto a lo último pedido, no respecto al DOM (que
+    // cambia cuando arranca la transición). Así un clic nunca se pierde aunque la animación se retrase o se salte.
+    let wantTheme = root.dataset.theme === 'dark' ? 'dark' : 'light';
     function switchTheme(t: string, from: HTMLElement) {
-      const run = () => { applyTheme(t); try { localStorage.setItem('theme', t); } catch {} };
+      wantTheme = t;
+      const apply = () => { applyTheme(wantTheme); try { localStorage.setItem('theme', wantTheme); } catch {} };
       const vt = (document as any).startViewTransition?.bind(document);
-      if (!vt || reduce) { run(); return; }
+      if (!vt || reduce) { apply(); return; }
       const r = from.getBoundingClientRect();
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       const maxR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
       const S = (2 * maxR) / 0.7; // diámetro del foco; el borde suave llega al 70 %
-      const tr = vt(run);
+      let tr: any;
+      try { tr = vt(apply); } catch { apply(); return; }
+      const safety = setTimeout(apply, 450); // si el navegador no ejecuta la transición, el cambio se aplica igual
+      tr.updateCallbackDone?.then(() => clearTimeout(safety), () => {});
       tr.ready.then(() => {
         root.animate(
           { maskSize: ['0px 0px', `${S}px ${S}px`], maskPosition: [`${x}px ${y}px`, `${x - S / 2}px ${y - S / 2}px`] } as any,
@@ -423,10 +430,11 @@ import TechChip from './TechChip.astro';
         );
       }).catch(() => {});
     }
-    tbtns.forEach((b) => b.addEventListener('click', () => switchTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', b)));
+    tbtns.forEach((b) => b.addEventListener('click', () => switchTheme(wantTheme === 'dark' ? 'light' : 'dark', b)));
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
       try { if (localStorage.getItem('theme')) return; } catch {}
-      applyTheme(e.matches ? 'dark' : 'light');
+      wantTheme = e.matches ? 'dark' : 'light';
+      applyTheme(wantTheme);
     });
 
     /* ---------- Pausa global de animaciones de capturas ---------- */
