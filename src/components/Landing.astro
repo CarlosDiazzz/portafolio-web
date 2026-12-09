@@ -19,6 +19,7 @@ const wrap = 'mx-auto w-full max-w-6xl px-5 sm:px-8';
 const btn = 'group inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 text-sm font-medium tracking-wide transition-colors';
 const mono = 'font-mono text-xs uppercase tracking-[0.18em]';
 const label = `${mono} text-muted`;
+const cats: Record<string, string> = { volvo: 'mobile hack', reservas: 'prod', nutrisaas: 'mobile saas', bachesito: 'hack', comalli: 'saas', sitciit: 'mobile hack' };
 const ulink = 'underline decoration-1 underline-offset-4 decoration-line hover:decoration-accent hover:text-accent';
 const [lead, ...restAbout] = c.about;
 import Emblem from './Emblem.astro';
@@ -68,11 +69,18 @@ import { techIcons } from '../i18n/tech';
         </ul>
       </nav>
     </div>
-    <p data-sb class="sb sb-mute pointer-events-auto font-mono text-[11px] uppercase tracking-[0.18em]">© 2026</p>
+    <div class="pointer-events-auto space-y-3">
+      <ul class="flex gap-4 font-mono text-[11px] uppercase tracking-[0.18em]">
+        <li><a data-sb class="sb sb-mute hover:underline" href={github} rel="noopener">GitHub</a></li>
+        <li><a data-sb class="sb sb-mute hover:underline" href={linkedin} rel="noopener">LinkedIn</a></li>
+      </ul>
+      <p data-sb class="sb sb-mute font-mono text-[11px] uppercase tracking-[0.18em]">© 2026</p>
+    </div>
   </aside>
 
   <!-- Controles flotantes (escritorio): arriba a la derecha, bajan con la página -->
   <div id="topctl" data-sb class="sb topctl pointer-events-auto fixed right-6 top-5 z-40 hidden items-center gap-2 lg:flex">
+    <a href="#contacto" class="sb-btn avail inline-flex min-h-11 items-center gap-2 border px-3.5 text-sm font-medium"><span class="avail-dot" aria-hidden="true"></span>{u.available}</a>
     <a href={c.cv.href} download={c.cv.file} class="sb-btn cv-btn inline-flex min-h-11 items-center border px-4 text-sm font-medium"><span class="cv-label">{u.btnCv}</span><span class="arrow" aria-hidden="true">↓</span></a>
     <button type="button" data-theme-toggle data-label-dark={u.themeToDark} data-label-light={u.themeToLight} aria-label={u.themeToDark}
       class="sb-btn inline-flex size-11 items-center justify-center border">
@@ -176,9 +184,15 @@ import { techIcons } from '../i18n/tech';
           </button>
         </div>
 
-        <ul class="grid gap-6 md:grid-cols-2">
+        <div role="group" aria-label={u.filters} class="mb-8 flex flex-wrap gap-2" id="filters">
+          {[['all', u.fAll], ['mobile', u.fMobile], ['saas', u.fSaas], ['hack', u.fHack], ['prod', u.fProd]].map(([k, t]) => (
+            <button type="button" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}
+              class="inline-flex min-h-11 items-center border border-line px-4 font-mono text-xs uppercase tracking-[0.14em] transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">{t}</button>
+          ))}
+        </div>
+        <ul class="grid gap-6 md:grid-cols-2" id="project-list">
           {c.projects.map((p, i) => (
-            <li data-reveal>
+            <li data-reveal data-cat={cats[p.id] ?? ''}>
               <button type="button" data-open={p.id} aria-haspopup="dialog" aria-labelledby={`ct-${p.id}`} aria-describedby={`cd-${p.id}`}
                 class="group flex h-full w-full flex-col border border-line bg-card text-left transition-colors hover:border-accent focus-visible:border-accent">
                 <div data-carousel={p.id} class="relative aspect-[16/10] overflow-hidden border-b border-line bg-paper">
@@ -291,10 +305,11 @@ import { techIcons } from '../i18n/tech';
         <p data-reveal class="mt-10">
           <a href={`mailto:${email}`} class="break-all text-xl font-medium underline decoration-band-line underline-offset-8 hover:decoration-band-accent sm:text-3xl">{email}</a>
         </p>
-        <ul data-reveal class="mt-10 grid gap-px border border-band-line bg-band-line sm:grid-cols-3">
+        <ul data-reveal class="mt-10 grid gap-px border border-band-line bg-band-line sm:grid-cols-2 lg:grid-cols-4">
+          <li class="bg-band p-5"><p class={`${mono} text-band-muted`}>{u.contactHire}</p><a class="mt-2 inline-block underline decoration-band-line underline-offset-4 hover:decoration-band-accent" href={`mailto:${email}`}>{u.email} <span class="arrow" aria-hidden="true">↗</span></a></li>
           <li class="bg-band p-5"><p class={`${mono} text-band-muted`}>LinkedIn</p><a class="mt-2 inline-block break-all underline decoration-band-line underline-offset-4 hover:decoration-band-accent" href={linkedin} rel="noopener">{strip(linkedin)} <span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li class="bg-band p-5"><p class={`${mono} text-band-muted`}>GitHub</p><a class="mt-2 inline-block break-all underline decoration-band-line underline-offset-4 hover:decoration-band-accent" href={github} rel="noopener">{strip(github)} <span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li class="bg-band p-5"><p class={`${mono} text-band-muted`}>CV (PDF)</p><a class="mt-2 inline-block underline decoration-band-line underline-offset-4 hover:decoration-band-accent" href={c.cv.href} download={c.cv.file}>{u.btnCv} <span class="arrow" aria-hidden="true">↓</span></a></li>
+          <li class="bg-band p-5"><p class={`${mono} text-band-muted`}>{u.contactCode}</p><a class="mt-2 inline-block break-all underline decoration-band-line underline-offset-4 hover:decoration-band-accent" href={github} rel="noopener">{strip(github)} <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li class="bg-band p-5"><p class={`${mono} text-band-muted`}>{u.contactMeet}</p><a class="mt-2 inline-block underline decoration-band-line underline-offset-4 hover:decoration-band-accent" href={c.cv.href} download={c.cv.file}>{u.btnCv} <span class="arrow" aria-hidden="true">↓</span></a></li>
         </ul>
       </div>
     </section>
@@ -648,6 +663,15 @@ import { techIcons } from '../i18n/tech';
     addEventListener('scroll', () => { if (!sbTick) { sbTick = true; requestAnimationFrame(sbUpdate); } }, { passive: true });
     addEventListener('resize', sbUpdate);
     sbUpdate();
+
+    /* ---------- Filtros de proyectos ---------- */
+    const fbtns = $$<HTMLButtonElement>('[data-filter]');
+    const items = $$<HTMLElement>('#project-list > li');
+    fbtns.forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.filter!;
+      fbtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((li) => { li.hidden = !(k === 'all' || (li.dataset.cat ?? '').split(' ').includes(k)); });
+    }));
 
     /* ---------- Lateral: indicador que se desliza y se estira entre secciones ---------- */
     const navLinks = $$<HTMLAnchorElement>('#sidenav [data-nav]');
