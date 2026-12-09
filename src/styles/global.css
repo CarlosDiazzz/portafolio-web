@@ -78,7 +78,14 @@ html.modal-open { overflow: hidden; }
 #intro { display: none; }
 html.intro #intro {
   display: grid; place-items: center; position: fixed; inset: 0; z-index: 100;
-  background: #0c0d0f; color: #f4f4f2; pointer-events: all;
+  color: #f4f4f2; pointer-events: all;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(46, 94, 210, .22), transparent 62%),
+    linear-gradient(rgba(122, 167, 255, .16) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(90deg, rgba(122, 167, 255, .16) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(rgba(122, 167, 255, .07) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(122, 167, 255, .07) 1px, transparent 1px) 0 0 / 24px 24px,
+    #060b18;
   animation: intro-out .75s cubic-bezier(.76, 0, .24, 1) 1.45s forwards;
 }
 .intro-inner { width: min(86vw, 34rem); }
@@ -96,3 +103,13 @@ html.intro #intro {
 @keyframes intro-out { 0% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; } }
 /* El hero espera a que la cortina suba. */
 html.intro .rise { animation-delay: calc(1.65s + var(--i, 0) * 90ms); }
+
+.intro-corner { position: absolute; width: 22px; height: 22px; border: 0 solid #7aa7ff; opacity: 0; animation: intro-fade .6s ease .15s forwards;
+  left: calc(var(--x) * (100% - 3rem - 22px) + 1.5rem); top: calc(var(--y) * (100% - 3rem - 22px) + 1.5rem);
+  border-top-width: calc((1 - var(--y)) * 1px); border-bottom-width: calc(var(--y) * 1px);
+  border-left-width: calc((1 - var(--x)) * 1px); border-right-width: calc(var(--x) * 1px); }
+.intro-tag { position: absolute; font: 500 .68rem/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(160, 190, 255, .6); opacity: 0; animation: intro-fade .6s ease .3s forwards; }
+.intro-tl { left: 3.4rem; top: 1.5rem; } .intro-tr { right: 3.4rem; top: 1.5rem; }
+.intro-bl { left: 3.4rem; bottom: 1.5rem; } .intro-br { right: 3.4rem; bottom: 1.5rem; }
+.intro-scan { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #7aa7ff, transparent); box-shadow: 0 0 18px 2px rgba(122, 167, 255, .55); animation: intro-scan 1.5s cubic-bezier(.65, 0, .35, 1) .15s forwards; opacity: .9; }
+@keyframes intro-scan { from { transform: translateY(0); } to { transform: translateY(100vh); } }
