@@ -57,7 +57,7 @@ const person = {
         d.dataset.theme = t;
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           d.classList.add('anim');
-          d.classList.add(Math.random() < 0.5 ? 'intro' : 'intro2');
+          d.classList.add('intro2');
           setTimeout(function () { if (!window.__motion) d.classList.add('anim-fail'); }, 2500);
         }
       })(document.documentElement);
@@ -66,13 +66,6 @@ const person = {
   </head>
   <body>
     <div id="intro2" aria-hidden="true"><i class="split-l"></i><i class="split-r"></i><i class="split-line"></i></div>
-    <div id="intro" aria-hidden="true">
-      <div class="intro-inner">
-        <div class="intro-mark"><span style="--k:0">C</span><span style="--k:1">D</span></div>
-        <div class="intro-line"></div>
-        <div class="intro-meta"><span>Carlos Díaz Vásquez</span><span class="intro-count"></span></div>
-      </div>
-    </div>
     <slot />
   </body>
 </html>
