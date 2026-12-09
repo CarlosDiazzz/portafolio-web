@@ -23,6 +23,7 @@ const ulink = 'underline decoration-1 underline-offset-4 decoration-line hover:d
 const [lead, ...restAbout] = c.about;
 import Emblem from './Emblem.astro';
 import TechChip from './TechChip.astro';
+import { techIcons } from '../i18n/tech';
 ---
 <Base c={c}>
   <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg">{u.skip}</a>
@@ -97,7 +98,9 @@ import TechChip from './TechChip.astro';
   <main id="contenido" class="pb-12 lg:pb-0">
     <!-- HERO -->
     <section id="inicio" class="relative isolate overflow-hidden pt-16 lg:pl-64 lg:pt-0">
-      <div class="hero-grid absolute inset-0 -z-10" data-parallax aria-hidden="true"></div>
+      <div class="absolute inset-0 -z-10" data-parallax aria-hidden="true">
+        <div class="topo"><div class="topo-base"></div><div class="topo-sweep"></div><div class="topo-spot" id="topo-spot"></div></div>
+      </div>
       <div class={`${wrap} flex min-h-[calc(100svh-4rem)] flex-col lg:min-h-svh justify-between pt-16 sm:pt-24`}>
         <div>
           <p class={`${mono} rise text-accent`} style="--i:0">{c.hero.role}</p>
@@ -117,14 +120,34 @@ import TechChip from './TechChip.astro';
             </div>
           </div>
         </div>
-        <dl data-reveal class="mt-16 grid grid-cols-2 border-y border-line lg:grid-cols-4">
-          {c.metrics.map((m) => (
-            <div class="flex flex-col-reverse justify-end border-line px-0 py-6 [&:nth-child(odd)]:border-r [&:nth-child(-n+2)]:border-b lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0 sm:[&:nth-child(odd)]:pr-6 [&:nth-child(even)]:pl-5 lg:[&:nth-child(even)]:pl-6">
-              <dt class="mt-2 text-[13px] leading-snug text-muted">{m.label}</dt>
-              <dd class="text-4xl font-semibold tracking-tight sm:text-5xl"><span data-count={m.value}>{m.value}</span></dd>
-            </div>
-          ))}
-        </dl>
+        <div data-reveal class="mt-16 grid gap-x-12 gap-y-8 border-t border-line pb-10 pt-7 md:grid-cols-[auto_1fr_1fr]">
+          <div>
+            <p class={label}>{c.facts.stackLabel}</p>
+            <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-4" aria-label={c.facts.stackLabel}>
+              {c.facts.stack.map((t) => {
+                const ic = techIcons(t);
+                return (
+                  <li class="group relative">
+                    <span class="sr-only">{t}</span>
+                    {ic.length > 0 && (
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-stack-icon
+                        class="text-ink/70 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:text-ink"><path d={ic[0].path} /></svg>
+                    )}
+                    <span aria-hidden="true" class="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap bg-ink px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-paper opacity-0 transition-opacity duration-200 group-hover:opacity-100">{t}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div>
+            <p class={label}>{c.facts.focusLabel}</p>
+            <p class="mt-4 text-[15px] leading-snug">{c.facts.focus}</p>
+          </div>
+          <div>
+            <p class={label}>{c.facts.langLabel}</p>
+            <p class="mt-4 text-[15px] leading-snug">{c.facts.langs}</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -692,25 +715,27 @@ import TechChip from './TechChip.astro';
 
       const hero = document.getElementById('inicio');
       const grid = $('[data-parallax]');
-      if (hero && grid && matchMedia('(pointer: fine)').matches) {
+      const spot = document.getElementById('topo-spot');
+      const topo = $('.topo');
+      if (hero && spot && topo && matchMedia('(pointer: fine)').matches) {
         let tx = 0, ty = 0, cx = 0, cy = 0, on = false, f = 0;
+        const place = () => { spot.style.transform = `translate3d(${cx - 230}px, ${cy - 230}px, 0)`; };
         const draw = () => {
           f = 0;
-          cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-          grid.style.setProperty('--mx', `${cx}px`); grid.style.setProperty('--my', `${cy}px`);
+          cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22; place();
           if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) f = requestAnimationFrame(draw);
         };
         // Se escucha en todo el documento: los controles flotantes quedan sobre el hero pero fuera de él en el DOM.
         document.addEventListener('pointermove', (e) => {
           const r = hero.getBoundingClientRect();
           const inside = e.clientY >= r.top && e.clientY <= r.bottom && e.clientX >= r.left && e.clientX <= r.right;
-          const g = grid.getBoundingClientRect();
+          const g = topo.getBoundingClientRect();
           tx = e.clientX - g.left; ty = e.clientY - g.top;
-          if (inside && !on) { cx = tx; cy = ty; grid.style.setProperty('--mx', `${cx}px`); grid.style.setProperty('--my', `${cy}px`); }
-          if (inside !== on) { on = inside; grid.style.setProperty('--ga', on ? '1' : '0'); }
+          if (inside && !on) { cx = tx; cy = ty; place(); }
+          if (inside !== on) { on = inside; spot.classList.toggle('is-on', on); }
           if (on && !f) f = requestAnimationFrame(draw);
         }, { passive: true });
-        document.documentElement.addEventListener('pointerleave', () => { on = false; grid.style.setProperty('--ga', '0'); });
+        document.documentElement.addEventListener('pointerleave', () => { on = false; spot.classList.remove('is-on'); });
       }
       if (hero && grid) scroll(animate(grid, { transform: ['translateY(0px)', 'translateY(90px)'] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
 
@@ -718,6 +743,7 @@ import TechChip from './TechChip.astro';
       setTimeout(() => inView('[data-reveal]', (el) => {
         animate(el, { opacity: [0, 1], transform: ['translateY(26px)', 'translateY(0px)'] }, { duration: 0.8, ease });
         animate($$('[data-emblem] [data-draw]', el), { pathLength: [0, 1] }, { delay: stagger(0.08, { startDelay: 0.25 }), duration: 0.9, ease });
+        animate($$('[data-stack-icon]', el), { opacity: [0, 1], transform: ['translateY(10px) scale(0.85)', 'translateY(0px) scale(1)'] }, { delay: stagger(0.06, { startDelay: 0.2 }), duration: 0.6, ease });
         $$('[data-count]', el).forEach((n) => {
           const target = Number(n.dataset.count);
           animate(0, target, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => { n.textContent = String(Math.round(v)); } });

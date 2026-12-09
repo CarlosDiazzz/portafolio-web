@@ -27,7 +27,7 @@ export interface Content {
   ui: Record<string, string>;
   hero: { role: string; value: string; meta: string };
   about: string[];
-  metrics: { value: number; label: string }[];
+  facts: { stackLabel: string; stack: string[]; focusLabel: string; focus: string; langLabel: string; langs: string };
   projects: Project[];
   experience: { role: string; context: string; place: string; status: string; bullets: string[]; note: string };
   achievements: { place: string; detail: string }[];

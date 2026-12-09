@@ -83,12 +83,14 @@ export const es: Content = {
     'Gané el 2º lugar nacional en HackaTec – InnovaTecNM 2026 con el reto de Volvo Buses.',
     'Uso Claude Code como asistente de desarrollo.',
   ],
-  metrics: [
-    { value: 3, label: 'Podios en HackaTec 2026: local, regional y nacional' },
-    { value: 6, label: 'Proyectos documentados, con mi parte y la del equipo' },
-    { value: 541, label: 'Pruebas automatizadas en el backend de NutriSaaS (v0.3.0)' },
-    { value: 1, label: 'Plataforma en producción para un cliente real' },
-  ],
+  facts: {
+    stackLabel: 'Stack de trabajo',
+    stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Laravel', 'React', 'TypeScript', 'Docker'],
+    focusLabel: 'Enfoque',
+    focus: 'APIs REST, seguridad y pruebas automatizadas',
+    langLabel: 'Idiomas',
+    langs: 'Español (nativo) · Inglés (intermedio)',
+  },
   projects: [
     {
       id: 'volvo',
