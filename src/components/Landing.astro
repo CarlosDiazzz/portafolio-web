@@ -550,13 +550,14 @@ const [lead, ...restAbout] = c.about;
       const grid = $('[data-parallax]');
       if (hero && grid) scroll(animate(grid, { transform: ['translateY(0px)', 'translateY(90px)'] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
 
-      inView('[data-reveal]', (el) => {
+      const wait = root.classList.contains('intro') ? 1500 : 0;
+      setTimeout(() => inView('[data-reveal]', (el) => {
         animate(el, { opacity: [0, 1], transform: ['translateY(26px)', 'translateY(0px)'] }, { duration: 0.8, ease });
         $$('[data-count]', el).forEach((n) => {
           const target = Number(n.dataset.count);
           animate(0, target, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => { n.textContent = String(Math.round(v)); } });
         });
-      }, { margin: '0px 0px -8% 0px' });
+      }, { margin: '0px 0px -8% 0px' }), wait);
 
       inView('[data-rule]', (el) => {
         animate(el, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 1.1, ease });

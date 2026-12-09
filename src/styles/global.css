@@ -72,3 +72,27 @@ a:hover > .arrow, a:focus-visible > .arrow { transform: translate(3px, -3px); }
 html.modal-open { overflow: hidden; }
 .project-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--color-ink); overflow: hidden; }
 .project-dialog::backdrop { background: transparent; }
+
+/* Animación de entrada: solo CSS, una vez por sesión y sin movimiento reducido. */
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0; }
+#intro { display: none; }
+html.intro #intro {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 100;
+  background: #0c0d0f; color: #f4f4f2; pointer-events: all;
+  animation: intro-out .75s cubic-bezier(.76, 0, .24, 1) 1.45s forwards;
+}
+.intro-inner { width: min(86vw, 34rem); }
+.intro-mark { display: flex; gap: .04em; font-size: clamp(5rem, 22vw, 11rem); font-weight: 600; letter-spacing: -.05em; line-height: 1; overflow: hidden; padding-bottom: .08em; }
+.intro-mark span { display: block; transform: translateY(105%); animation: intro-up .8s cubic-bezier(.22, 1, .36, 1) calc(.1s + var(--k) * .12s) forwards; }
+.intro-mark span:last-child { color: #7aa7ff; }
+.intro-line { height: 2px; margin-top: 1rem; background: #7aa7ff; transform: scaleX(0); transform-origin: left; animation: intro-line 1.15s cubic-bezier(.65, 0, .35, 1) .2s forwards; }
+.intro-meta { display: flex; justify-content: space-between; margin-top: .9rem; font: 500 .75rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: #a1a4aa; opacity: 0; animation: intro-fade .5s ease .45s forwards; }
+.intro-count { font-variant-numeric: tabular-nums; animation: intro-num 1.15s cubic-bezier(.65, 0, .35, 1) .2s forwards; counter-reset: n var(--n); }
+.intro-count::after { content: counter(n) '%'; }
+@keyframes intro-up { to { transform: none; } }
+@keyframes intro-line { to { transform: scaleX(1); } }
+@keyframes intro-fade { to { opacity: 1; } }
+@keyframes intro-num { from { --n: 0; } to { --n: 100; } }
+@keyframes intro-out { 0% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; } }
+/* El hero espera a que la cortina suba. */
+html.intro .rise { animation-delay: calc(1.65s + var(--i, 0) * 90ms); }

@@ -57,6 +57,7 @@ const person = {
         d.dataset.theme = t;
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           d.classList.add('anim');
+          try { if (!sessionStorage.getItem('intro')) { d.classList.add('intro'); sessionStorage.setItem('intro', '1'); } } catch (e) {}
           setTimeout(function () { if (!window.__motion) d.classList.add('anim-fail'); }, 2500);
         }
       })(document.documentElement);
@@ -64,6 +65,13 @@ const person = {
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
+    <div id="intro" aria-hidden="true">
+      <div class="intro-inner">
+        <div class="intro-mark"><span style="--k:0">C</span><span style="--k:1">D</span></div>
+        <div class="intro-line"></div>
+        <div class="intro-meta"><span>Carlos Díaz Vásquez</span><span class="intro-count"></span></div>
+      </div>
+    </div>
     <slot />
   </body>
 </html>
