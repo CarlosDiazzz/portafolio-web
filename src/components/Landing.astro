@@ -70,6 +70,7 @@ import { techIcons } from '../i18n/tech';
       </nav>
     </div>
     <div class="pointer-events-auto space-y-3">
+      <p data-sb class="sb sb-mute whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.08em]"><time id="clock" class="tabular-nums" datetime="">--:--</time> · {u.availLine}</p>
       <ul class="flex gap-4 font-mono text-[11px] uppercase tracking-[0.18em]">
         <li><a data-sb class="sb sb-mute hover:underline" href={github} rel="noopener">GitHub</a></li>
         <li><a data-sb class="sb sb-mute hover:underline" href={linkedin} rel="noopener">LinkedIn</a></li>
@@ -662,6 +663,14 @@ import { techIcons } from '../i18n/tech';
     addEventListener('scroll', () => { if (!sbTick) { sbTick = true; requestAnimationFrame(sbUpdate); } }, { passive: true });
     addEventListener('resize', sbUpdate);
     sbUpdate();
+
+    /* ---------- Reloj de Oaxaca ---------- */
+    const clock = document.getElementById('clock');
+    if (clock) {
+      const fmt = new Intl.DateTimeFormat('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Mexico_City' });
+      const tick = () => { clock.textContent = fmt.format(new Date()); };
+      tick(); setInterval(tick, 20000);
+    }
 
     /* ---------- Filtros de proyectos ---------- */
     const fbtns = $$<HTMLButtonElement>('[data-filter]');
