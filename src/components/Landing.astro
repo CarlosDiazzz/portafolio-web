@@ -23,10 +23,10 @@ const label = `${mono} text-muted`;
 const tones: Record<string, [string, string]> = {
   volvo: ['#1f3a5f', '#ffffff'],     // azul acero (autobuses)
   reservas: ['#2f5d4a', '#ffffff'],  // verde bosque (cabañas)
-  nutrisaas: ['#a9bd7e', '#101113'], // verde salvia (nutrición)
+  nutrisaas: ['#5e7d4a', '#ffffff'], // verde hoja (nutrición)
   bachesito: ['#a94e36', '#ffffff'], // terracota (calle)
-  comalli: ['#d6a54a', '#101113'],   // ocre maíz (restaurante)
-  sitciit: ['#8cc0c9', '#101113'],   // azul océano (corredor interoceánico)
+  comalli: ['#946614', '#ffffff'],   // ocre maíz (restaurante)
+  sitciit: ['#2b6f7e', '#ffffff'],   // azul océano (corredor interoceánico)
 };
 const cats: Record<string, string> = { volvo: 'mobile hack', reservas: 'prod', nutrisaas: 'mobile saas', bachesito: 'hack', comalli: 'saas', sitciit: 'mobile hack' };
 const ulink = 'underline decoration-1 underline-offset-4 decoration-line hover:decoration-accent hover:text-accent';
@@ -199,25 +199,21 @@ import { techIcons } from '../i18n/tech';
               class="inline-flex min-h-11 items-center border border-line px-4 font-mono text-xs uppercase tracking-[0.14em] transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">{t}</button>
           ))}
         </div>
-        <ul class="bars" id="project-list">
-          {c.projects.map((p, i) => (
-            <li class="bar-item" data-cat={cats[p.id] ?? ''} style={`--pc:${tones[p.id][0]};--pf:${tones[p.id][1]};--i:${i}`}>
-              <button type="button" data-open={p.id} aria-haspopup="dialog" aria-labelledby={`ct-${p.id}`} aria-describedby={`cd-${p.id}`} class="bar">
-                <span class="bar-fill" aria-hidden="true"></span>
-                {p.shots[0] && (
-                  <span class="bar-shot" data-media aria-hidden="true">
-                    <Picture src={p.shots[0].src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800]} sizes="420px"
-                      loading="lazy" decoding="async" pictureAttributes={{ style: 'display:contents' }}
-                      class={p.shots[0].src.height > p.shots[0].src.width ? 'h-full w-full object-contain' : 'h-full w-full object-cover object-top'} />
-                  </span>
-                )}
-                <span class="bar-top"><span class="font-mono text-xs">{String(i + 1).padStart(2, '0')}</span><Emblem id={p.id} size={22} /></span>
-                <span class="bar-name" id={`ct-${p.id}`}>{p.brand}</span>
-                <span class="bar-tag" id={`cd-${p.id}`}>{p.sub}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div class="shapes-wrap">
+          <ul class="shapes" id="project-list">
+            {c.projects.map((p) => (
+              <li class="shape" data-cat={cats[p.id] ?? ''} data-id={p.id} style={`--pc:${tones[p.id][0]}`}>
+                <button type="button" data-open={p.id} data-name={p.brand} data-sub={p.sub} aria-haspopup="dialog" aria-label={`${p.brand}: ${p.sub}`}></button>
+              </li>
+            ))}
+          </ul>
+          <p class="shapes-caption" aria-hidden="true"><strong data-cap-name></strong><span data-cap-sub></span></p>
+          <ul class="legend">
+            {c.projects.map((p) => (
+              <li style={`--pc:${tones[p.id][0]}`}><button type="button" data-open={p.id} data-name={p.brand} data-sub={p.sub} aria-haspopup="dialog">{p.brand}</button></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -318,7 +314,7 @@ import { techIcons } from '../i18n/tech';
         <div data-panel class="full">
           <span class="full-progress" aria-hidden="true"><i data-progress></i></span>
           <button type="button" data-close class="full-x" aria-label={u.close} title={`${u.close} (Esc)`}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
           </button>
           <div class="track" data-track tabindex="0" role="group" aria-label={p.name}>
             <section class="pane pane-word">
@@ -694,13 +690,53 @@ import { techIcons } from '../i18n/tech';
       tick(); setInterval(tick, 20000);
     }
 
+    /* ---------- Figuras: la composición cambia de forma sola ---------- */
+    const shapes = document.getElementById('project-list');
+    if (shapes) {
+      const capName = $('[data-cap-name]')!, capSub = $('[data-cap-sub]')!;
+      $$<HTMLElement>('.shapes-wrap button[data-name]').forEach((b) => {
+        const show = () => {
+          capName.textContent = b.dataset.name!; capSub.textContent = b.dataset.sub!;
+          $$('.shape', shapes).forEach((li) => li.classList.toggle('is-hot', li.dataset.id === b.dataset.open));
+        };
+        const hide = () => { capName.textContent = ''; capSub.textContent = ''; $$('.shape', shapes).forEach((li) => li.classList.remove('is-hot')); };
+        b.addEventListener('pointerenter', show); b.addEventListener('focus', show);
+        b.addEventListener('pointerleave', hide); b.addEventListener('blur', hide);
+      });
+      const states = ['grid', 'round', 'petals', 'bars', 'circles'];
+      let at = 0, seen = false;
+      new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.35 }).observe(shapes);
+      if (!reduce) setInterval(() => {
+        const busy = !seen || document.hidden || root.classList.contains('modal-open') || motionPaused || shapes.matches(':hover') || shapes.matches(':focus-within');
+        if (!busy) shapes.dataset.state = states[(at = (at + 1) % states.length)];
+      }, 2800);
+    }
+
+    /* ---------- La × toma el color que contrasta con lo que tiene debajo ---------- */
+    $$<HTMLElement>('.full').forEach((full) => {
+      const x = $<HTMLElement>('.full-x', full)!, track = $('[data-track]', full)!;
+      const paint = () => {
+        const r = x.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const under = $$<HTMLElement>('.pane', track).find((el) => { const q = el.getBoundingClientRect(); return cx >= q.left && cx <= q.right; });
+        x.classList.toggle('on-color', !!under?.matches('.pane-word, .pane-cover, .pane-next'));
+      };
+      track.addEventListener('scroll', paint, { passive: true });
+      new MutationObserver(() => setTimeout(paint, 60)).observe(full.closest('dialog')!, { attributes: true, attributeFilter: ['open'] });
+      new ResizeObserver(paint).observe(track);
+    });
+
     /* ---------- Filtros de proyectos ---------- */
     const fbtns = $$<HTMLButtonElement>('[data-filter]');
     const items = $$<HTMLElement>('#project-list > li');
     fbtns.forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.filter!;
       fbtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      items.forEach((li) => { li.hidden = !(k === 'all' || (li.dataset.cat ?? '').split(' ').includes(k)); });
+      items.forEach((li) => {
+        const off = !(k === 'all' || (li.dataset.cat ?? '').split(' ').includes(k));
+        li.classList.toggle('is-off', off);
+        li.querySelector('button')!.disabled = off;
+      });
     }));
 
     /* ---------- Lateral: indicador que se desliza y se estira entre secciones ---------- */

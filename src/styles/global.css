@@ -162,35 +162,57 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 [data-cat][hidden] { display: none; }
 
 
-/* ---------- Proyectos como barras de color ---------- */
-.bars { display: flex; flex-direction: column; gap: .5rem; }
-.bar-item[hidden] { display: none; }
-.bar { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: .5rem; width: 100%; min-height: 10rem; padding: 1.25rem; overflow: hidden; text-align: left; color: var(--pf); isolation: isolate; }
-.bar-fill { position: absolute; inset: 0; background: var(--pc); z-index: -2; }
-.bar-shot { display: none; }
-.bar-top { display: flex; justify-content: space-between; align-items: center; }
-.bar-name { grid-row: 3; font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
-.bar-tag { grid-row: 4; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-
-@media (min-width: 1024px) {
-  .bars { flex-direction: row; gap: 0; height: min(76vh, 42rem); }
-  .bar-item { flex: 1 1 0; min-width: 0; transition: flex-grow .6s cubic-bezier(.76,0,.24,1); animation: bar-float calc(7s + var(--i) * .9s) ease-in-out calc(var(--i) * -1.7s) infinite alternate; }
-  /* alturas distintas, como una composición abstracta */
-  .bar-item:nth-child(1) { padding: 0 0 22% ; } .bar-item:nth-child(2) { padding: 0 0 8%; }
-  .bar-item:nth-child(3) { padding: 12% 0 0; }   .bar-item:nth-child(4) { padding: 9% 0 11%; }
-  .bar-item:nth-child(5) { padding: 3% 0 3%; }   .bar-item:nth-child(6) { padding: 20% 0 0; }
-  .bar { height: 100%; min-height: 0; }
-  .bar-name { writing-mode: vertical-rl; rotate: 180deg; justify-self: start; font-size: 1.15rem; max-height: 100%; overflow: hidden; }
-  .bar-tag { display: none; }
-  .bar-item:hover, .bar-item:focus-within { flex-grow: 3.4; z-index: 1; }
-  .bar-item:hover .bar-name, .bar-item:focus-within .bar-name { writing-mode: horizontal-tb; rotate: none; font-size: 1.5rem; }
-  .bar-item:hover .bar-tag, .bar-item:focus-within .bar-tag { display: block; }
-  .bar-shot { display: block; position: absolute; z-index: -1; left: 1.25rem; right: 1.25rem; top: 4rem; height: 48%; overflow: hidden; opacity: 0; translate: 0 18px; transition: opacity .35s, translate .5s; }
-  .bar-item:hover .bar-shot, .bar-item:focus-within .bar-shot { opacity: 1; translate: 0 0; transition-delay: .15s; }
-}
-@keyframes bar-float { from { translate: 0 -10px; } to { translate: 0 10px; } }
-html.motion-paused .bar-item { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .bar-item { animation: none; transition: none; } }
+/* ---------- Proyectos como figuras que se transforman ---------- */
+.shapes-wrap { max-width: 56rem; margin-inline: auto; }
+.shapes { position: relative; width: 100%; aspect-ratio: 8 / 5; container-type: inline-size; }
+.shape { position: absolute; background: var(--pc); overflow: hidden; transition: left .9s var(--morph), top .9s var(--morph), width .9s var(--morph), height .9s var(--morph), border-radius .9s var(--morph), opacity .35s, filter .35s; --morph: cubic-bezier(.76,0,.24,1); }
+.shape button { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.shape button:disabled { cursor: default; }
+.shape button:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+.shape.is-off { opacity: .12; }
+.shapes:has(.is-hot) .shape:not(.is-hot):not(.is-off) { opacity: .45; }
+.shape.is-hot { filter: brightness(1.12); }
+.shape[data-id="volvo"], .shapes[data-state="grid"] .shape[data-id="volvo"] { left: 50%; top: 0%; width: 50%; height: 100%; border-radius: 0; }
+.shape[data-id="reservas"], .shapes[data-state="grid"] .shape[data-id="reservas"] { left: 0%; top: 50%; width: 50%; height: 50%; border-radius: 0; }
+.shape[data-id="nutrisaas"], .shapes[data-state="grid"] .shape[data-id="nutrisaas"] { left: 0%; top: 0%; width: 18.5%; height: 50%; border-radius: 0; }
+.shape[data-id="bachesito"], .shapes[data-state="grid"] .shape[data-id="bachesito"] { left: 18.5%; top: 0%; width: 31.5%; height: 50%; border-radius: 0; }
+.shape[data-id="comalli"], .shapes[data-state="grid"] .shape[data-id="comalli"] { left: 68.75%; top: 50%; width: 31.25%; height: 50%; border-radius: 0; }
+.shape[data-id="sitciit"], .shapes[data-state="grid"] .shape[data-id="sitciit"] { left: 84.4%; top: 75%; width: 15.6%; height: 25%; border-radius: 0; }
+.shapes[data-state="round"] .shape[data-id="volvo"] { left: 50%; top: 0%; width: 50%; height: 100%; border-radius: 7cqw; }
+.shapes[data-state="round"] .shape[data-id="reservas"] { left: 0%; top: 50%; width: 50%; height: 50%; border-radius: 7cqw; }
+.shapes[data-state="round"] .shape[data-id="nutrisaas"] { left: 0%; top: 0%; width: 18.5%; height: 50%; border-radius: 7cqw; }
+.shapes[data-state="round"] .shape[data-id="bachesito"] { left: 18.5%; top: 0%; width: 31.5%; height: 50%; border-radius: 7cqw; }
+.shapes[data-state="round"] .shape[data-id="comalli"] { left: 68.75%; top: 50%; width: 31.25%; height: 50%; border-radius: 7cqw; }
+.shapes[data-state="round"] .shape[data-id="sitciit"] { left: 84.4%; top: 75%; width: 15.6%; height: 25%; border-radius: 50%; }
+.shapes[data-state="petals"] .shape[data-id="volvo"] { left: 50%; top: 0%; width: 50%; height: 100%; border-radius: 0 50% 0 0; }
+.shapes[data-state="petals"] .shape[data-id="reservas"] { left: 0%; top: 50%; width: 50%; height: 50%; border-radius: 0 50% 50% 0; }
+.shapes[data-state="petals"] .shape[data-id="nutrisaas"] { left: 0%; top: 0%; width: 18.5%; height: 50%; border-radius: 0 0 0 100%; }
+.shapes[data-state="petals"] .shape[data-id="bachesito"] { left: 18.5%; top: 0%; width: 31.5%; height: 50%; border-radius: 50%; }
+.shapes[data-state="petals"] .shape[data-id="comalli"] { left: 68.75%; top: 50%; width: 31.25%; height: 50%; border-radius: 100% 0 0 0; }
+.shapes[data-state="petals"] .shape[data-id="sitciit"] { left: 84.4%; top: 75%; width: 15.6%; height: 25%; border-radius: 100% 0 0 0; }
+.shapes[data-state="bars"] .shape[data-id="volvo"] { left: 66.7%; top: 0%; width: 16.7%; height: 100%; border-radius: 0; }
+.shapes[data-state="bars"] .shape[data-id="reservas"] { left: 16.7%; top: 0%; width: 16.6%; height: 75%; border-radius: 0; }
+.shapes[data-state="bars"] .shape[data-id="nutrisaas"] { left: 0%; top: 0%; width: 16.7%; height: 50%; border-radius: 0; }
+.shapes[data-state="bars"] .shape[data-id="bachesito"] { left: 33.3%; top: 25%; width: 16.7%; height: 75%; border-radius: 0; }
+.shapes[data-state="bars"] .shape[data-id="comalli"] { left: 50%; top: 25%; width: 16.7%; height: 50%; border-radius: 0; }
+.shapes[data-state="bars"] .shape[data-id="sitciit"] { left: 83.4%; top: 40%; width: 16.6%; height: 60%; border-radius: 0; }
+.shapes[data-state="circles"] .shape[data-id="volvo"] { left: 37.5%; top: 0%; width: 62.5%; height: 100%; border-radius: 50%; }
+.shapes[data-state="circles"] .shape[data-id="reservas"] { left: 0%; top: 45%; width: 31.25%; height: 50%; border-radius: 50%; }
+.shapes[data-state="circles"] .shape[data-id="nutrisaas"] { left: 0%; top: 17%; width: 18.75%; height: 30%; border-radius: 50%; }
+.shapes[data-state="circles"] .shape[data-id="bachesito"] { left: 18.75%; top: 3%; width: 31.25%; height: 50%; border-radius: 50%; }
+.shapes[data-state="circles"] .shape[data-id="comalli"] { left: 68.75%; top: 50%; width: 31.25%; height: 50%; border-radius: 50%; }
+.shapes[data-state="circles"] .shape[data-id="sitciit"] { left: 84.4%; top: 75%; width: 15.6%; height: 25%; border-radius: 50%; }
+/* las anidadas quedan encima */
+.shape[data-id="comalli"] { z-index: 1; }
+.shape[data-id="sitciit"] { z-index: 2; }
+.shapes-caption { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; min-height: 2rem; margin-top: 1rem; }
+.shapes-caption strong { font-family: 'Bebas Neue', var(--font-sans); font-weight: 400; font-size: 1.75rem; letter-spacing: .02em; text-transform: uppercase; }
+.shapes-caption span { color: var(--color-muted); font-size: .9rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .5rem; }
+.legend button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.legend button::before { content: ''; width: .7rem; height: .7rem; background: var(--pc); }
+.legend button:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .shape { transition: opacity .2s; } }
 
 /* ---------- Proyecto a pantalla completa ---------- */
 .full { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--color-paper); }
@@ -241,11 +263,12 @@ html.motion-paused .bar-item { animation-play-state: paused; }
 .word { font-family: 'Bebas Neue', var(--font-sans); font-weight: 400; text-transform: uppercase; font-size: clamp(5.5rem, 31vw, 13rem); line-height: .86; letter-spacing: .01em; }
 @media (min-width: 1024px) {
   .pane-word { padding: 0 4vw; }
-  .word { font-size: 122vh; line-height: .74; white-space: nowrap; padding-top: .05em; }
+  .word { font-size: 112vh; line-height: .74; white-space: nowrap; padding-top: .05em; }
 }
 @media (max-width: 1023px) { .pane-word { min-height: 55svh; padding-block: 3rem 1rem; } }
 
-/* Salir: una × discreta arriba a la derecha, legible sobre cualquier color */
-.full-x { position: absolute; top: .9rem; right: .9rem; z-index: 4; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; color: #fff; background: rgb(0 0 0 / .32); backdrop-filter: blur(8px); opacity: .8; transition: opacity .2s, transform .35s cubic-bezier(.76,0,.24,1), background-color .2s; }
-.full-x:hover, .full-x:focus-visible { opacity: 1; background: rgb(0 0 0 / .6); transform: rotate(90deg); }
+/* Salir: × suelta, sin fondo; su color cambia según lo que tenga debajo */
+.full-x { position: absolute; top: 1rem; right: 1rem; z-index: 4; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--color-ink); transition: color .2s, transform .35s cubic-bezier(.76,0,.24,1); }
+.full-x.on-color { color: #fff; }
+.full-x:hover, .full-x:focus-visible { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .full-x { transition: none; } }
