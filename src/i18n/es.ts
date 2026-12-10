@@ -169,6 +169,58 @@ export const es: Content = {
       id: 'reservas',
       brand: 'Casas Calenda',
       sub: 'Plataforma de reservas de alquileres vacacionales',
+      story: {
+        "problem": "Rentar cabañas en varias plataformas a la vez provoca el peor error del negocio: dos huéspedes con las mismas fechas. El cliente necesitaba un sitio propio para reservar y un panel que mantuviera los calendarios de acuerdo.",
+        "mine": [
+          "Backend, frontend y despliegue, de forma individual.",
+          "Reservas, sincronización de calendarios, permisos y correos."
+        ],
+        "team": "Proyecto individual como freelance, para un cliente real.",
+        "flow": [
+          {
+            "name": "Huésped",
+            "note": "Consulta disponibilidad y reserva en español o inglés"
+          },
+          {
+            "name": "Sitio en React",
+            "note": "También es el panel de administración"
+          },
+          {
+            "name": "API en Laravel",
+            "note": "Autoriza y delega en una capa de servicios"
+          },
+          {
+            "name": "PostgreSQL",
+            "note": "Reservas con transacción y bloqueo de filas"
+          },
+          {
+            "name": "Trabajos en cola",
+            "note": "Importan calendarios iCal y envían correos"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Bloquear antes de reservar",
+            "why": "La reserva se crea dentro de una transacción y bloquea las filas con lockForUpdate: dos personas no pueden quedarse con las mismas fechas."
+          },
+          {
+            "title": "Un estándar para los calendarios",
+            "why": "Se importan y exportan feeds iCal, un .ics por propiedad, para convivir con las plataformas de alquiler."
+          },
+          {
+            "title": "Sincronizar en segundo plano",
+            "why": "La importación corre como trabajos de Laravel supervisados, sin hacer esperar a quien navega."
+          },
+          {
+            "title": "Permisos explícitos",
+            "why": "Cada recurso protegido se decide en una política según el rol: 8 políticas y 9 enums de dominio."
+          }
+        ],
+        "limits": [
+          "El código es de un cliente y los repositorios son privados.",
+          "Se está refactorizando y migrando."
+        ]
+      },
       name: 'Plataforma de reservas de alquileres vacacionales',
       tag: 'Freelance · Cliente real · En producción · Individual',
       what: 'Plataforma de reservas para cabañas vacacionales en Oaxaca: sitio público, panel de administración, reseñas de huéspedes y sincronización de calendarios con las plataformas de alquiler.',
@@ -200,6 +252,57 @@ export const es: Content = {
       id: 'nutrisaas',
       brand: 'NutriSaaS',
       sub: 'Plataforma para consultorios de nutrición',
+      story: {
+        "problem": "Un consultorio de nutrición lleva pacientes, citas, expediente y planes de alimentación, y el paciente necesita seguir su avance desde el teléfono.",
+        "mine": [
+          "Todo: API, web, app móvil, infraestructura y pruebas."
+        ],
+        "team": "Proyecto escolar del Instituto Tecnológico de Oaxaca, con metodología Scrum, hecho de forma individual.",
+        "flow": [
+          {
+            "name": "Web en React",
+            "note": "La usa el consultorio"
+          },
+          {
+            "name": "App móvil",
+            "note": "El paciente ve progreso y recibe notificaciones"
+          },
+          {
+            "name": "API en Spring Boot",
+            "note": "JWT con renovación, roles y límite de intentos"
+          },
+          {
+            "name": "PostgreSQL",
+            "note": "Cambios de esquema versionados con Flyway"
+          },
+          {
+            "name": "GitHub Actions",
+            "note": "Pruebas y despliegue con aprobación"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Probar contra una base real",
+            "why": "Las pruebas de integración levantan PostgreSQL con Testcontainers: 541 pruebas y 97.6 % de líneas cubiertas en la versión 0.3.0."
+          },
+          {
+            "title": "Sesiones que se renuevan",
+            "why": "El acceso usa JWT con renovación, roles y límite de intentos."
+          },
+          {
+            "title": "Desplegar con freno",
+            "why": "El despliegue pide aprobación manual y se puede revertir."
+          },
+          {
+            "title": "Respaldos con un objetivo claro",
+            "why": "Un respaldo diario, aceptando perder como máximo 24 horas de datos."
+          }
+        ],
+        "limits": [
+          "Los datos son de demostración y no hay demo pública.",
+          "No se ha verificado la entrega de notificaciones push en un teléfono real."
+        ]
+      },
       name: 'NutriSaaS',
       tag: 'Proyecto escolar (ITO, Scrum) · Individual · Oct.–Dic. 2026',
       what: 'Plataforma SaaS para consultorios de nutrición: pacientes, agenda, expediente, planes de alimentación y una app móvil para el paciente con progreso y notificaciones push.',
@@ -231,6 +334,57 @@ export const es: Content = {
       id: 'bachesito',
       brand: 'BachecITO',
       sub: 'Reporte y priorización de baches',
+      story: {
+        "problem": "Un municipio recibe muchos reportes de baches y no puede repararlos todos a la vez: hace falta decidir cuáles primero y poder explicar por qué.",
+        "mine": [
+          "Panel de gobierno: 69 de los 87 commits del repositorio son míos."
+        ],
+        "team": "Proyecto en equipo para HackaTec 2026. La app ciudadana vive en un repositorio aparte.",
+        "flow": [
+          {
+            "name": "Ciudadano",
+            "note": "Reporta el bache con una foto"
+          },
+          {
+            "name": "IA de visión",
+            "note": "GPT-4o analiza la imagen"
+          },
+          {
+            "name": "ETL",
+            "note": "Limpia reportes y registra anomalías"
+          },
+          {
+            "name": "Priorización",
+            "note": "Score ponderado y TOPSIS"
+          },
+          {
+            "name": "Panel y mapa",
+            "note": "El gobierno decide qué atender"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Dos métodos para priorizar",
+            "why": "Un score ponderado y TOPSIS ordenan los reportes según varios criterios a la vez."
+          },
+          {
+            "title": "Pesos que se pueden discutir",
+            "why": "Los escenarios de pesos son personalizables y deben sumar 100, así cada prioridad tiene explicación."
+          },
+          {
+            "title": "Limpiar antes de decidir",
+            "why": "Un proceso ETL revisa los reportes y deja registrada cada anomalía."
+          },
+          {
+            "title": "Salida para la oficina",
+            "why": "Los resultados se exportan a un Excel de cinco hojas."
+          }
+        ],
+        "limits": [
+          "Es un prototipo de hackatón.",
+          "El entorno usa SQLite."
+        ]
+      },
       name: 'BachecITO',
       tag: 'HackaTec 2026 · Equipo · 1er lugar etapa local (ITO)',
       what: 'Plataforma de gestión vial: los ciudadanos reportan baches con foto y el gobierno prioriza cuáles atender primero.',
@@ -260,6 +414,59 @@ export const es: Content = {
       id: 'comalli',
       brand: 'Comalli',
       sub: 'SaaS multi-franquicia para restaurantes',
+      story: {
+        "problem": "Una franquicia de restaurantes necesita un menú común, pero cada sucursal maneja su inventario, su caja y sus mesas sin ver los datos de las demás.",
+        "mine": [
+          "Estructura de base de datos para modificadores, cupones y caja.",
+          "Filtro por franquicia y sucursal.",
+          "Interfaces: punto de venta, mesas, recetas, productos, insumos y personal."
+        ],
+        "team": "Proyecto académico en equipo. Según git blame, cerca del 32 % de las líneas actuales son mías, sobre todo en el frontend.",
+        "flow": [
+          {
+            "name": "Mesero",
+            "note": "Toma el pedido en el punto de venta"
+          },
+          {
+            "name": "Vue + Inertia",
+            "note": "Pantallas sin una API aparte"
+          },
+          {
+            "name": "Laravel",
+            "note": "Filtra todo por franquicia y sucursal"
+          },
+          {
+            "name": "Base de datos",
+            "note": "Menú global e inventario por insumo"
+          },
+          {
+            "name": "Cocina",
+            "note": "Ve los pedidos y actualiza su estado"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Aislar por franquicia",
+            "why": "Cada consulta se acota a la franquicia y sucursal activas."
+          },
+          {
+            "title": "Una sola aplicación",
+            "why": "Inertia.js une Laravel y Vue sin mantener una API separada."
+          },
+          {
+            "title": "Inventario por insumo",
+            "why": "Las recetas relacionan cada producto con sus insumos."
+          },
+          {
+            "title": "Refresco automático",
+            "why": "Las vistas operativas consultan cada cierto tiempo para mostrar cambios."
+          }
+        ],
+        "limits": [
+          "Proyecto académico: no está en producción.",
+          "El refresco es por consultas periódicas, no en tiempo real."
+        ]
+      },
       name: 'Comalli',
       tag: 'Proyecto académico · Equipo · Mar.–Abr. 2026',
       what: 'Plataforma SaaS multi-franquicia para restaurantes: menú global, inventario por insumo, punto de venta y pantalla de cocina, con aislamiento de datos por franquicia y sucursal.',
@@ -286,6 +493,57 @@ export const es: Content = {
       id: 'sitciit',
       brand: 'Zenda',
       sub: 'SIT-CIIT: telemetría de carga para el Corredor Interoceánico',
+      story: {
+        "problem": "En el corredor Salina Cruz–Coatzacoalcos hay tramos sin cobertura celular. La carga debe seguirse aunque el equipo pase minutos u horas sin conexión.",
+        "mine": [
+          "La app móvil, como desarrollador principal.",
+          "Parte del backend en Node.js."
+        ],
+        "team": "Proyecto en equipo para HackaTec 2026. El centro de control web, la infraestructura y el resto del backend fueron trabajo compartido.",
+        "flow": [
+          {
+            "name": "Celular nodo",
+            "note": "Sensores y detección de impactos en el propio equipo"
+          },
+          {
+            "name": "Cola local",
+            "note": "Guarda y reenvía cuando vuelve la señal"
+          },
+          {
+            "name": "Broker MQTT",
+            "note": "Retiene los comandos pendientes"
+          },
+          {
+            "name": "Backend",
+            "note": "Valida, quita duplicados y vigila los nodos"
+          },
+          {
+            "name": "Centro de control",
+            "note": "Mapa y alertas en vivo"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Guardar y reenviar",
+            "why": "Cada nodo escribe en una cola SQLite y envía cuando recupera la conexión."
+          },
+          {
+            "title": "Comandos que no se pierden",
+            "why": "Cada nodo mantiene su sesión MQTT, así recibe al reconectar lo que se le envió estando fuera de línea."
+          },
+          {
+            "title": "Entregar y deduplicar",
+            "why": "Se usa QoS 1 y un identificador por mensaje para descartar repetidos."
+          },
+          {
+            "title": "Series de tiempo sobre Postgres",
+            "why": "TimescaleDB permite consultar por rangos sin aprender otro motor."
+          }
+        ],
+        "limits": [
+          "Es un prototipo de hackatón que usa celulares como nodos."
+        ]
+      },
       name: 'SIT-CIIT: telemetría de carga para el Corredor Interoceánico',
       tag: 'HackaTec 2026 · Equipo · Desarrollador principal de la app móvil · 3er lugar regional (Región 5) · Sep. 2026',
       what: 'Sistema que convierte celulares en nodos de telemetría de carga y muestra su estado en un centro de control web con mapa.',

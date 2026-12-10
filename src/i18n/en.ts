@@ -169,6 +169,58 @@ export const en: Content = {
       id: 'reservas',
       brand: 'Casas Calenda',
       sub: 'Vacation-rental booking platform',
+      story: {
+        "problem": "Renting cabins on several platforms at once invites the worst mistake in the business: two guests with the same dates. The client needed their own booking site and a panel that keeps calendars in agreement.",
+        "mine": [
+          "Backend, frontend and deployment, on my own.",
+          "Bookings, calendar sync, permissions and emails."
+        ],
+        "team": "Solo freelance project for a real client.",
+        "flow": [
+          {
+            "name": "Guest",
+            "note": "Checks availability and books in Spanish or English"
+          },
+          {
+            "name": "React site",
+            "note": "Also the admin panel"
+          },
+          {
+            "name": "Laravel API",
+            "note": "Authorises and delegates to a service layer"
+          },
+          {
+            "name": "PostgreSQL",
+            "note": "Bookings with a transaction and row locks"
+          },
+          {
+            "name": "Queued jobs",
+            "note": "Import iCal calendars and send emails"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Lock before booking",
+            "why": "A booking is created inside a transaction that locks rows with lockForUpdate: two people cannot take the same dates."
+          },
+          {
+            "title": "A standard for calendars",
+            "why": "iCal feeds are imported and exported, one .ics per property, to coexist with rental platforms."
+          },
+          {
+            "title": "Sync in the background",
+            "why": "Imports run as supervised Laravel jobs, so nobody browsing has to wait."
+          },
+          {
+            "title": "Explicit permissions",
+            "why": "Each protected resource is decided by a policy based on role: 8 policies and 9 domain enums."
+          }
+        ],
+        "limits": [
+          "The code belongs to a client and the repositories are private.",
+          "It is being refactored and migrated."
+        ]
+      },
       name: 'Vacation-rental booking platform',
       tag: 'Freelance · Real client · In production · Solo',
       what: 'Booking platform for vacation cabins in Oaxaca: public site, admin panel, guest reviews and calendar sync with rental platforms.',
@@ -200,6 +252,57 @@ export const en: Content = {
       id: 'nutrisaas',
       brand: 'NutriSaaS',
       sub: 'Platform for nutrition practices',
+      story: {
+        "problem": "A nutrition practice handles patients, appointments, records and meal plans, and patients need to follow their progress from their phone.",
+        "mine": [
+          "Everything: API, web, mobile app, infrastructure and tests."
+        ],
+        "team": "School project at the Instituto Tecnológico de Oaxaca, run with Scrum and built on my own.",
+        "flow": [
+          {
+            "name": "React web",
+            "note": "Used by the practice"
+          },
+          {
+            "name": "Mobile app",
+            "note": "Patients see progress and get notifications"
+          },
+          {
+            "name": "Spring Boot API",
+            "note": "JWT with refresh, roles and rate limits"
+          },
+          {
+            "name": "PostgreSQL",
+            "note": "Schema changes versioned with Flyway"
+          },
+          {
+            "name": "GitHub Actions",
+            "note": "Tests and approval-gated deployment"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Test against a real database",
+            "why": "Integration tests start PostgreSQL with Testcontainers: 541 tests and 97.6 % line coverage in version 0.3.0."
+          },
+          {
+            "title": "Sessions that refresh",
+            "why": "Access uses JWT with refresh, roles and rate limits."
+          },
+          {
+            "title": "Deploy with a brake",
+            "why": "Deployment requires manual approval and can be rolled back."
+          },
+          {
+            "title": "Backups with a clear target",
+            "why": "One backup a day, accepting at most 24 hours of data loss."
+          }
+        ],
+        "limits": [
+          "Demo data only and no public demo.",
+          "Push notification delivery on a real phone has not been verified."
+        ]
+      },
       name: 'NutriSaaS',
       tag: 'School project (ITO, Scrum) · Solo · Oct.–Dec. 2026',
       what: 'SaaS platform for nutrition practices: patients, scheduling, records, meal plans and a patient mobile app with progress tracking and push notifications.',
@@ -231,6 +334,57 @@ export const en: Content = {
       id: 'bachesito',
       brand: 'BachecITO',
       sub: 'Pothole reporting and prioritisation',
+      story: {
+        "problem": "A city receives many pothole reports and cannot fix them all at once: it has to decide which come first and be able to explain why.",
+        "mine": [
+          "Government panel: 69 of the 87 commits in the repository are mine."
+        ],
+        "team": "Team project for HackaTec 2026. The citizen app lives in a separate repository.",
+        "flow": [
+          {
+            "name": "Citizen",
+            "note": "Reports a pothole with a photo"
+          },
+          {
+            "name": "Vision AI",
+            "note": "GPT-4o analyses the image"
+          },
+          {
+            "name": "ETL",
+            "note": "Cleans reports and logs anomalies"
+          },
+          {
+            "name": "Prioritisation",
+            "note": "Weighted score and TOPSIS"
+          },
+          {
+            "name": "Panel and map",
+            "note": "The city decides what to fix"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Two ways to prioritise",
+            "why": "A weighted score and TOPSIS rank reports across several criteria at once."
+          },
+          {
+            "title": "Weights you can argue about",
+            "why": "Weight scenarios are configurable and must add up to 100, so every priority can be explained."
+          },
+          {
+            "title": "Clean before deciding",
+            "why": "An ETL process checks reports and records every anomaly."
+          },
+          {
+            "title": "Output for the office",
+            "why": "Results export to a five-sheet Excel file."
+          }
+        ],
+        "limits": [
+          "It is a hackathon prototype.",
+          "The environment uses SQLite."
+        ]
+      },
       name: 'BachecITO',
       tag: 'HackaTec 2026 · Team · 1st place, local stage (ITO)',
       what: 'Road-management platform: citizens report potholes with a photo and the government decides which to fix first.',
@@ -260,6 +414,59 @@ export const en: Content = {
       id: 'comalli',
       brand: 'Comalli',
       sub: 'Multi-franchise SaaS for restaurants',
+      story: {
+        "problem": "A restaurant franchise needs a shared menu, while each branch runs its own inventory, cash register and tables without seeing the others’ data.",
+        "mine": [
+          "Database structure for modifiers, coupons and cash register.",
+          "Franchise and branch filter.",
+          "Interfaces: point of sale, tables, recipes, products, supplies and staff."
+        ],
+        "team": "Academic team project. According to git blame, about 32 % of the current lines are mine, mostly frontend.",
+        "flow": [
+          {
+            "name": "Waiter",
+            "note": "Takes the order at the point of sale"
+          },
+          {
+            "name": "Vue + Inertia",
+            "note": "Screens without a separate API"
+          },
+          {
+            "name": "Laravel",
+            "note": "Filters everything by franchise and branch"
+          },
+          {
+            "name": "Database",
+            "note": "Global menu and per-ingredient inventory"
+          },
+          {
+            "name": "Kitchen",
+            "note": "Sees orders and updates their status"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Isolate by franchise",
+            "why": "Every query is scoped to the active franchise and branch."
+          },
+          {
+            "title": "A single application",
+            "why": "Inertia.js joins Laravel and Vue without maintaining a separate API."
+          },
+          {
+            "title": "Inventory per ingredient",
+            "why": "Recipes link each product to its ingredients."
+          },
+          {
+            "title": "Automatic refresh",
+            "why": "Operational views poll periodically to show changes."
+          }
+        ],
+        "limits": [
+          "Academic project: not in production.",
+          "Refresh is by polling, not real time."
+        ]
+      },
       name: 'Comalli',
       tag: 'Academic project · Team · Mar.–Apr. 2026',
       what: 'Multi-franchise SaaS platform for restaurants: global menu, ingredient-level inventory, point of sale and kitchen display, with data isolation per franchise and branch.',
@@ -286,6 +493,57 @@ export const en: Content = {
       id: 'sitciit',
       brand: 'Zenda',
       sub: 'SIT-CIIT: cargo telemetry for the Interoceanic Corridor',
+      story: {
+        "problem": "The Salina Cruz–Coatzacoalcos corridor has stretches with no mobile coverage. Cargo has to be tracked even if a device spends minutes or hours offline.",
+        "mine": [
+          "The mobile app, as lead developer.",
+          "Part of the Node.js backend."
+        ],
+        "team": "Team project for HackaTec 2026. The web control centre, the infrastructure and the rest of the backend were shared work.",
+        "flow": [
+          {
+            "name": "Node phone",
+            "note": "Sensors and on-device impact detection"
+          },
+          {
+            "name": "Local queue",
+            "note": "Stores and forwards when signal returns"
+          },
+          {
+            "name": "MQTT broker",
+            "note": "Holds pending commands"
+          },
+          {
+            "name": "Backend",
+            "note": "Validates, deduplicates and watches nodes"
+          },
+          {
+            "name": "Control centre",
+            "note": "Live map and alerts"
+          }
+        ],
+        "decisions": [
+          {
+            "title": "Store and forward",
+            "why": "Each node writes to a SQLite queue and sends when the connection returns."
+          },
+          {
+            "title": "Commands that are not lost",
+            "why": "Each node keeps its MQTT session, so on reconnect it receives what was sent while offline."
+          },
+          {
+            "title": "Deliver and deduplicate",
+            "why": "QoS 1 plus an id per message to drop repeats."
+          },
+          {
+            "title": "Time series on Postgres",
+            "why": "TimescaleDB allows range queries without learning another engine."
+          }
+        ],
+        "limits": [
+          "It is a hackathon prototype using phones as nodes."
+        ]
+      },
       name: 'SIT-CIIT: cargo telemetry for the Interoceanic Corridor',
       tag: 'HackaTec 2026 · Team · Lead developer of the mobile app · 3rd place, regional (Region 5) · Sep. 2026',
       what: 'System that turns phones into cargo telemetry nodes and shows their status in a web control center with a map.',
