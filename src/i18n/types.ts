@@ -3,8 +3,19 @@ import type { ImageMetadata } from 'astro';
 export type Lang = 'es' | 'en';
 export interface Link { label: string; href: string }
 export interface Shot { src: ImageMetadata; alt: string; caption?: string }
+export interface Story {
+  problem: string;
+  mine: string[];
+  team: string;
+  flow: { name: string; note: string }[];
+  decisions: { title: string; why: string }[];
+  limits: string[];
+}
 export interface Project {
   id: string;
+  brand: string;
+  sub: string;
+  story?: Story;
   name: string;
   tag: string;
   what: string;

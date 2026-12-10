@@ -212,8 +212,8 @@ import { techIcons } from '../i18n/tech';
                   </span>
                 )}
                 <span class="bar-top"><span class="font-mono text-xs">{String(i + 1).padStart(2, '0')}</span><Emblem id={p.id} size={22} /></span>
-                <span class="bar-name" id={`ct-${p.id}`}>{p.name}</span>
-                <span class="bar-tag" id={`cd-${p.id}`}>{p.tag}</span>
+                <span class="bar-name" id={`ct-${p.id}`}>{p.brand}</span>
+                <span class="bar-tag" id={`cd-${p.id}`}>{p.sub}</span>
               </button>
             </li>
           ))}
@@ -316,18 +316,48 @@ import { techIcons } from '../i18n/tech';
       <div data-backdrop class="fixed inset-0 bg-black/65"></div>
       <div data-scroller class="absolute inset-0">
         <div data-panel class="full">
+          <span class="full-progress" aria-hidden="true"><i data-progress></i></span>
           <div class="full-head">
             <p class={`${mono}`}>{String(i + 1).padStart(2, '0')} / {String(c.projects.length).padStart(2, '0')} · {u.project}</p>
-            <span class="full-progress" aria-hidden="true"><i data-progress></i></span>
             <button type="button" data-close class="inline-flex min-h-11 items-center gap-2 border border-line px-4 text-sm font-medium hover:border-ink">{u.close}<span aria-hidden="true">✕</span></button>
           </div>
           <div class="track" data-track tabindex="0" role="group" aria-label={p.name}>
             <section class="pane pane-cover">
               <div data-stagger class="flex items-center gap-3"><span class="grid size-12 place-items-center border border-current"><Emblem id={p.id} size={26} /></span><p class="font-mono text-xs uppercase tracking-[0.16em]">{p.tag}</p></div>
-              <h2 data-stagger id={`dt-${p.id}`} class="pane-title">{p.name}</h2>
+              <h2 data-stagger id={`dt-${p.id}`} class="pane-title">{p.brand}</h2>
+              <p data-stagger class="pane-sub">{p.sub}</p>
               <p data-stagger class="max-w-xl text-lg leading-relaxed sm:text-xl">{p.what}</p>
               <p data-stagger class="pane-hint font-mono text-xs uppercase tracking-[0.2em]" aria-hidden="true">→</p>
             </section>
+            {p.story && (
+              <>
+                <section class="pane pane-text pane-story">
+                  <h3 class={label}>{u.stProblem}</h3>
+                  <p class="mt-4 text-2xl font-light leading-snug sm:text-3xl">{p.story.problem}</p>
+                </section>
+                <section class="pane pane-text">
+                  <h3 class={label}>{u.stRole}</h3>
+                  <p class="mt-6 font-mono text-xs uppercase tracking-[0.16em] text-accent">{u.stMine}</p>
+                  <ul class="mt-2 border-t border-line">{p.story.mine.map((m) => <li class="border-b border-line py-3">{m}</li>)}</ul>
+                  <p class="mt-8 font-mono text-xs uppercase tracking-[0.16em] text-muted">{u.stTeam}</p>
+                  <p class="mt-2 text-muted">{p.story.team}</p>
+                </section>
+                <section class="pane pane-text">
+                  <h3 class={label}>{u.stFlow}</h3>
+                  <ol class="flow mt-6">
+                    {p.story.flow.map((f) => <li><strong>{f.name}</strong><span>{f.note}</span></li>)}
+                  </ol>
+                </section>
+                <section class="pane pane-wide">
+                  <h3 class={`${label} mb-6`}>{u.stDecisions}</h3>
+                  <ol class="grid gap-px border border-line bg-line lg:grid-cols-2">
+                    {p.story.decisions.map((d, k) => (
+                      <li class="bg-card p-6"><span class="font-mono text-xs text-accent" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span><h4 class="mt-2 text-xl font-semibold leading-tight">{d.title}</h4><p class="mt-3 text-sm leading-relaxed text-muted">{d.why}</p></li>
+                    ))}
+                  </ol>
+                </section>
+              </>
+            )}
             <section class="pane pane-narrow">
               <dl class="space-y-8">
                 {p.highlights.map((h) => (
@@ -357,6 +387,7 @@ import { techIcons } from '../i18n/tech';
             <section class="pane pane-text space-y-8">
               <div><h3 class={label}>{u.result}</h3><p class="mt-2 text-2xl font-light leading-snug">{p.result}</p></div>
               {p.scope && <div><h3 class={label}>{u.scope}</h3><p class="mt-2 text-muted">{p.scope}</p></div>}
+              {p.story && <div><h3 class={label}>{u.stLimits}</h3><ul class="mt-2 list-disc space-y-1 pl-5 text-muted">{p.story.limits.map((l) => <li>{l}</li>)}</ul></div>}
               <div><h3 class={label}>{u.stack}</h3><ul class="mt-3 flex flex-wrap gap-1.5">{p.stack.map((t) => <li><TechChip label={t} size="md" /></li>)}</ul></div>
               <div><h3 class={label}>{u.repos}</h3>
                 {p.links.length ? (
@@ -552,6 +583,8 @@ import { techIcons } from '../i18n/tech';
         animate($$('[data-emblem] [data-draw]', d), { pathLength: [0, 1] }, { delay: stagger(0.09, { startDelay: 0.6 }), duration: 0.9, ease });
       }
       track.focus({ preventScroll: true });
+      panel.classList.add('show-head');
+      setTimeout(() => panel.classList.remove('show-head'), 2200);
       modalCarousel(d)?.start();
     }
 
@@ -592,6 +625,10 @@ import { techIcons } from '../i18n/tech';
     const wide = matchMedia('(min-width: 1024px)');
     $$<HTMLElement>('[data-track]').forEach((track) => {
       const bar = $('[data-progress]', track.closest('dialog')!);
+      // La cabecera se esconde para dar toda la pantalla; aparece al acercar el cursor arriba.
+      const full = track.closest<HTMLElement>('.full')!;
+      full.addEventListener('pointermove', (e) => full.classList.toggle('show-head', e.clientY < 76), { passive: true });
+      full.addEventListener('pointerleave', () => full.classList.remove('show-head'));
       let target = 0, raf = 0;
       const run = () => {
         const d = target - track.scrollLeft;

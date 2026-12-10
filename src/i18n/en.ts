@@ -41,6 +41,13 @@ export const en: Content = {
     projects: 'Projects',
     projectsIntro: 'Six projects. Open each one for the detail: what I did, what the team did, results and repositories.',
     availLine: 'Oaxaca · Available',
+    stRole: 'My role',
+    stFlow: 'How it works',
+    stDecisions: 'Technical decisions',
+    stProblem: 'The problem',
+    stMine: 'My part',
+    stTeam: 'The team',
+    stLimits: 'Current limits',
     filters: 'Filter projects',
     fAll: 'All',
     fMobile: 'Mobile',
@@ -104,6 +111,37 @@ export const en: Content = {
   projects: [
     {
       id: 'volvo',
+      brand: 'Volvo Buses',
+      sub: 'Cybersecure telemetry for buses',
+      story: {
+        problem: 'The Volvo Buses challenge asked to detect what happens on a bus body and transmit it so that nobody can read, forge or replay it along the way. With no bus available, a phone acts as the sensor node and the CAN bus is simulated.',
+        mine: [
+          'Mobile app: sensors, encryption, QR pairing and offline queue.',
+          'Python bridge between the phone and the broker.',
+          'Backend: fleets, authentication, audit, local-AI explanations and most of the telemetry.',
+          'Infrastructure: Docker Compose, our own certificates and an mTLS broker.',
+        ],
+        team: 'It was a team of 4. The rest of the team built, among other things, the bus gateway and simulator, the security centre, the 3D twin and predictive maintenance. The four of us built the web dashboard.',
+        flow: [
+          { name: 'Phone', note: 'Measures, encrypts and queues each sample' },
+          { name: 'Bridge', note: 'Relays without being able to decrypt' },
+          { name: 'MQTT broker', note: 'Only certificate holders get in' },
+          { name: 'Backend', note: 'The only place that decrypts and verifies' },
+          { name: 'Database', note: 'Insert-only readings and audit log' },
+          { name: 'Dashboard', note: 'HTTPS with JWT and a second factor' },
+        ],
+        decisions: [
+          { title: 'Distrust the path', why: 'The bridge and the broker are treated as already compromised. Samples are encrypted end to end with AES-256-GCM: if anyone alters one, the backend detects it and does not store it.' },
+          { title: 'One key and one counter per device', why: 'Each phone encrypts with its own key and numbers its samples. A replayed sample is rejected and logged as a security event.' },
+          { title: 'Save before sending', why: 'Each sample is written to an on-disk queue and removed only once acknowledged. In the network-outage test 32 of 32 were recovered; without the queue, 22 of 32.' },
+          { title: 'Local AI, tied to rules', why: 'A local model writes the explanations from facts computed by rules, with validators. No data goes to cloud AI services.' },
+        ],
+        limits: [
+          'There was no bus or real hardware: the CAN bus and the fleet are simulated.',
+          'Encryption at rest is partial.',
+          'Sound level is measured on the phone but not transmitted yet.',
+        ],
+      },
       name: 'Cybersecure telemetry for buses',
       tag: 'Volvo Buses challenge · HackaTec – InnovaTecNM 2026 · Team of 4 · 2nd place nationally',
       what: 'Prototype that captures bus body variables with a phone, encrypts and sends them to a backend that verifies, stores and displays them on a web dashboard.',
@@ -129,6 +167,8 @@ export const en: Content = {
     },
     {
       id: 'reservas',
+      brand: 'Bookings',
+      sub: 'Vacation-rental booking platform',
       name: 'Vacation-rental booking platform',
       tag: 'Freelance · Real client · In production · Solo',
       what: 'Booking platform for vacation cabins in Oaxaca: public site, admin panel, guest reviews and calendar sync with rental platforms.',
@@ -158,6 +198,8 @@ export const en: Content = {
     },
     {
       id: 'nutrisaas',
+      brand: 'NutriSaaS',
+      sub: 'Platform for nutrition practices',
       name: 'NutriSaaS',
       tag: 'School project (ITO, Scrum) · Solo · Oct.–Dec. 2026',
       what: 'SaaS platform for nutrition practices: patients, scheduling, records, meal plans and a patient mobile app with progress tracking and push notifications.',
@@ -187,6 +229,8 @@ export const en: Content = {
     },
     {
       id: 'bachesito',
+      brand: 'BachesITO',
+      sub: 'Pothole reporting and prioritisation',
       name: 'BachesITO',
       tag: 'HackaTec 2026 · Team · 1st place, local stage (ITO)',
       what: 'Road-management platform: citizens report potholes with a photo and the government decides which to fix first.',
@@ -214,6 +258,8 @@ export const en: Content = {
     },
     {
       id: 'comalli',
+      brand: 'Comalli',
+      sub: 'Multi-franchise SaaS for restaurants',
       name: 'Comalli',
       tag: 'Academic project · Team · Mar.–Apr. 2026',
       what: 'Multi-franchise SaaS platform for restaurants: global menu, ingredient-level inventory, point of sale and kitchen display, with data isolation per franchise and branch.',
@@ -238,6 +284,8 @@ export const en: Content = {
     },
     {
       id: 'sitciit',
+      brand: 'SIT-CIIT',
+      sub: 'Cargo telemetry for the Interoceanic Corridor',
       name: 'SIT-CIIT: cargo telemetry for the Interoceanic Corridor',
       tag: 'HackaTec 2026 · Team · Lead developer of the mobile app · 3rd place, regional (Region 5) · Sep. 2026',
       what: 'System that turns phones into cargo telemetry nodes and shows their status in a web control center with a map.',

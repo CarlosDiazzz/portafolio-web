@@ -41,6 +41,13 @@ export const es: Content = {
     projects: 'Proyectos',
     projectsIntro: 'Seis proyectos. Abre cada uno para ver el detalle: qué hice yo, qué hizo el equipo, resultados y repositorios.',
     availLine: 'Oaxaca · Disponible',
+    stRole: 'Mi rol',
+    stFlow: 'Cómo funciona',
+    stDecisions: 'Decisiones técnicas',
+    stProblem: 'El problema',
+    stMine: 'Mi parte',
+    stTeam: 'El equipo',
+    stLimits: 'Límites actuales',
     filters: 'Filtrar proyectos',
     fAll: 'Todos',
     fMobile: 'Móvil',
@@ -104,6 +111,37 @@ export const es: Content = {
   projects: [
     {
       id: 'volvo',
+      brand: 'Volvo Buses',
+      sub: 'Telemetría cibersegura para autobuses',
+      story: {
+        problem: 'El reto de Volvo Buses pedía detectar lo que pasa en la carrocería de un autobús y transmitirlo sin que nadie pueda leerlo, falsificarlo o repetirlo en el camino. Sin autobús disponible, un celular hace de nodo sensor y el bus CAN se simula.',
+        mine: [
+          'App móvil: sensores, cifrado, emparejamiento por QR y cola sin conexión.',
+          'Puente en Python entre el celular y el broker.',
+          'Backend: flotas, autenticación, auditoría, explicaciones con IA local y la mayor parte de la telemetría.',
+          'Infraestructura: Docker Compose, certificados propios y broker con mTLS.',
+        ],
+        team: 'Fue un equipo de 4. El resto del equipo hizo, entre otras cosas, el gateway y el simulador del bus, el centro de seguridad, el gemelo 3D y el mantenimiento predictivo. El tablero web lo construimos entre los cuatro.',
+        flow: [
+          { name: 'Celular', note: 'Mide, cifra cada muestra y la encola' },
+          { name: 'Puente', note: 'Reenvía sin poder descifrar' },
+          { name: 'Broker MQTT', note: 'Solo entra quien tiene certificado' },
+          { name: 'Backend', note: 'Único punto que descifra y verifica' },
+          { name: 'Base de datos', note: 'Lecturas y auditoría de solo inserción' },
+          { name: 'Tablero', note: 'HTTPS con JWT y segundo factor' },
+        ],
+        decisions: [
+          { title: 'Desconfiar del camino', why: 'El puente y el broker se tratan como si ya estuvieran comprometidos. La muestra va cifrada de extremo a extremo con AES-256-GCM: si alguien la altera, el backend lo detecta y no la guarda.' },
+          { title: 'Una clave y un contador por dispositivo', why: 'Cada celular cifra con su propia clave y numera sus muestras. Una muestra repetida se rechaza y se registra como evento de seguridad.' },
+          { title: 'Guardar antes de enviar', why: 'Cada muestra se escribe en una cola en disco y solo se borra cuando llega la confirmación. En la prueba con corte de red se recuperaron 32 de 32; sin la cola, 22 de 32.' },
+          { title: 'IA local y atada a reglas', why: 'Un modelo local redacta las explicaciones a partir de hechos calculados por reglas, con validadores. Los datos no salen a servicios de IA en la nube.' },
+        ],
+        limits: [
+          'No hubo autobús ni hardware real: el bus CAN y la flota son simulados.',
+          'El cifrado en reposo es parcial.',
+          'El nivel de sonido se mide en el celular, pero todavía no se transmite.',
+        ],
+      },
       name: 'Telemetría cibersegura para autobuses',
       tag: 'Reto Volvo Buses · HackaTec – InnovaTecNM 2026 · Equipo de 4 · 2º lugar nacional',
       what: 'Prototipo que captura variables de carrocería de un autobús con un celular, las cifra y las transmite a un backend que las verifica, almacena y muestra en un tablero web.',
@@ -129,6 +167,8 @@ export const es: Content = {
     },
     {
       id: 'reservas',
+      brand: 'Reservas',
+      sub: 'Plataforma de alquileres vacacionales',
       name: 'Plataforma de reservas de alquileres vacacionales',
       tag: 'Freelance · Cliente real · En producción · Individual',
       what: 'Plataforma de reservas para cabañas vacacionales en Oaxaca: sitio público, panel de administración, reseñas de huéspedes y sincronización de calendarios con las plataformas de alquiler.',
@@ -158,6 +198,8 @@ export const es: Content = {
     },
     {
       id: 'nutrisaas',
+      brand: 'NutriSaaS',
+      sub: 'Plataforma para consultorios de nutrición',
       name: 'NutriSaaS',
       tag: 'Proyecto escolar (ITO, Scrum) · Individual · Oct.–Dic. 2026',
       what: 'Plataforma SaaS para consultorios de nutrición: pacientes, agenda, expediente, planes de alimentación y una app móvil para el paciente con progreso y notificaciones push.',
@@ -187,6 +229,8 @@ export const es: Content = {
     },
     {
       id: 'bachesito',
+      brand: 'BachesITO',
+      sub: 'Reporte y priorización de baches',
       name: 'BachesITO',
       tag: 'HackaTec 2026 · Equipo · 1er lugar etapa local (ITO)',
       what: 'Plataforma de gestión vial: los ciudadanos reportan baches con foto y el gobierno prioriza cuáles atender primero.',
@@ -214,6 +258,8 @@ export const es: Content = {
     },
     {
       id: 'comalli',
+      brand: 'Comalli',
+      sub: 'SaaS multi-franquicia para restaurantes',
       name: 'Comalli',
       tag: 'Proyecto académico · Equipo · Mar.–Abr. 2026',
       what: 'Plataforma SaaS multi-franquicia para restaurantes: menú global, inventario por insumo, punto de venta y pantalla de cocina, con aislamiento de datos por franquicia y sucursal.',
@@ -238,6 +284,8 @@ export const es: Content = {
     },
     {
       id: 'sitciit',
+      brand: 'SIT-CIIT',
+      sub: 'Telemetría de carga para el Corredor Interoceánico',
       name: 'SIT-CIIT: telemetría de carga para el Corredor Interoceánico',
       tag: 'HackaTec 2026 · Equipo · Desarrollador principal de la app móvil · 3er lugar regional (Región 5) · Sep. 2026',
       what: 'Sistema que convierte celulares en nodos de telemetría de carga y muestra su estado en un centro de control web con mapa.',
