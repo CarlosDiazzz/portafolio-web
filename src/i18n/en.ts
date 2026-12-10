@@ -111,7 +111,7 @@ export const en: Content = {
   projects: [
     {
       id: 'volvo',
-      brand: 'Volvo Buses',
+      brand: 'Volvo VAKT',
       sub: 'Cybersecure telemetry for buses',
       story: {
         problem: 'The Volvo Buses challenge asked to detect what happens on a bus body and transmit it so that nobody can read, forge or replay it along the way. With no bus available, a phone acts as the sensor node and the CAN bus is simulated.',
@@ -229,9 +229,9 @@ export const en: Content = {
     },
     {
       id: 'bachesito',
-      brand: 'BachesITO',
+      brand: 'BachecITO',
       sub: 'Pothole reporting and prioritisation',
-      name: 'BachesITO',
+      name: 'BachecITO',
       tag: 'HackaTec 2026 · Team · 1st place, local stage (ITO)',
       what: 'Road-management platform: citizens report potholes with a photo and the government decides which to fix first.',
       did: [
@@ -284,8 +284,8 @@ export const en: Content = {
     },
     {
       id: 'sitciit',
-      brand: 'SIT-CIIT',
-      sub: 'Cargo telemetry for the Interoceanic Corridor',
+      brand: 'Zenda',
+      sub: 'SIT-CIIT: cargo telemetry for the Interoceanic Corridor',
       name: 'SIT-CIIT: cargo telemetry for the Interoceanic Corridor',
       tag: 'HackaTec 2026 · Team · Lead developer of the mobile app · 3rd place, regional (Region 5) · Sep. 2026',
       what: 'System that turns phones into cargo telemetry nodes and shows their status in a web control center with a map.',
@@ -328,7 +328,7 @@ export const en: Content = {
   achievements: [
     { place: '2nd place, national', detail: 'HackaTec – InnovaTecNM 2026 · Volvo Buses challenge · Puebla, Nov. 2026' },
     { place: '3rd place, regional', detail: 'HackaTec – InnovaTecNM 2026 · SIT-CIIT (Region 5)' },
-    { place: '1st place, local', detail: 'HackaTec 2026 · BachesITO (ITO)' },
+    { place: '1st place, local', detail: 'HackaTec 2026 · BachecITO (ITO)' },
   ],
   skills: [
     { group: 'Backend', items: 'Java 21 · Spring Boot · Spring Security · Laravel · PHP · Node.js (Fastify) · Python (FastAPI) · REST APIs' },

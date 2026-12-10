@@ -194,7 +194,6 @@ html.motion-paused .bar-item { animation-play-state: paused; }
 
 /* ---------- Proyecto a pantalla completa ---------- */
 .full { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--color-paper); }
-.full-head { display: flex; align-items: center; gap: 1.5rem; justify-content: space-between; padding: .75rem 1.25rem; border-bottom: 1px solid var(--color-line); }
 .full-progress { flex: 1; height: 2px; background: var(--color-line); overflow: hidden; }
 .full-progress i { display: block; height: 100%; background: var(--pc); transform: scaleX(0); transform-origin: left; }
 .track { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -231,10 +230,6 @@ html.motion-paused .bar-item { animation-play-state: paused; }
   .pane-story { width: 40rem; display: flex; flex-direction: column; justify-content: center; }
   .pane-wide { width: 58rem; display: flex; flex-direction: column; justify-content: safe center; }
 }
-@media (min-width: 1024px) and (hover: hover) {
-  .full > .full-head { position: absolute; inset: 3px 0 auto 0; z-index: 2; background: color-mix(in srgb, var(--color-paper) 94%, transparent); transform: translateY(-110%); transition: transform .45s cubic-bezier(.76,0,.24,1); }
-  .full.show-head > .full-head, .full > .full-head:focus-within { transform: translateY(0); }
-}
 .track:focus { outline: none; }
 @media (min-width: 1024px) {
   .pane-text { display: flex; flex-direction: column; justify-content: safe center; }
@@ -249,3 +244,8 @@ html.motion-paused .bar-item { animation-play-state: paused; }
   .word { font-size: 122vh; line-height: .74; white-space: nowrap; padding-top: .05em; }
 }
 @media (max-width: 1023px) { .pane-word { min-height: 55svh; padding-block: 3rem 1rem; } }
+
+/* Salir: una × discreta arriba a la derecha, legible sobre cualquier color */
+.full-x { position: absolute; top: .9rem; right: .9rem; z-index: 4; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; color: #fff; background: rgb(0 0 0 / .32); backdrop-filter: blur(8px); opacity: .8; transition: opacity .2s, transform .35s cubic-bezier(.76,0,.24,1), background-color .2s; }
+.full-x:hover, .full-x:focus-visible { opacity: 1; background: rgb(0 0 0 / .6); transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .full-x { transition: none; } }

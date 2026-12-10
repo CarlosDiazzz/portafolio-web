@@ -317,10 +317,9 @@ import { techIcons } from '../i18n/tech';
       <div data-scroller class="absolute inset-0">
         <div data-panel class="full">
           <span class="full-progress" aria-hidden="true"><i data-progress></i></span>
-          <div class="full-head">
-            <p class={`${mono}`}>{String(i + 1).padStart(2, '0')} / {String(c.projects.length).padStart(2, '0')} · {u.project}</p>
-            <button type="button" data-close class="inline-flex min-h-11 items-center gap-2 border border-line px-4 text-sm font-medium hover:border-ink">{u.close}<span aria-hidden="true">✕</span></button>
-          </div>
+          <button type="button" data-close class="full-x" aria-label={u.close} title={`${u.close} (Esc)`}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
           <div class="track" data-track tabindex="0" role="group" aria-label={p.name}>
             <section class="pane pane-word">
               <h2 data-stagger id={`dt-${p.id}`} class="word">{p.brand}</h2>
@@ -585,8 +584,6 @@ import { techIcons } from '../i18n/tech';
         animate($$('[data-emblem] [data-draw]', d), { pathLength: [0, 1] }, { delay: stagger(0.09, { startDelay: 0.6 }), duration: 0.9, ease });
       }
       track.focus({ preventScroll: true });
-      panel.classList.add('show-head');
-      setTimeout(() => panel.classList.remove('show-head'), 2200);
       modalCarousel(d)?.start();
     }
 
@@ -627,10 +624,7 @@ import { techIcons } from '../i18n/tech';
     const wide = matchMedia('(min-width: 1024px)');
     $$<HTMLElement>('[data-track]').forEach((track) => {
       const bar = $('[data-progress]', track.closest('dialog')!);
-      // La cabecera se esconde para dar toda la pantalla; aparece al acercar el cursor arriba.
       const full = track.closest<HTMLElement>('.full')!;
-      full.addEventListener('pointermove', (e) => full.classList.toggle('show-head', e.clientY < 76), { passive: true });
-      full.addEventListener('pointerleave', () => full.classList.remove('show-head'));
       let target = 0, raf = 0;
       const run = () => {
         const d = target - track.scrollLeft;
@@ -643,10 +637,10 @@ import { techIcons } from '../i18n/tech';
         if (reduce) { track.scrollLeft = target; return; }
         if (!raf) raf = requestAnimationFrame(run);
       };
-      track.addEventListener('wheel', (e) => {
+      full.addEventListener('wheel', (e) => {
         if (!wide.matches || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         const pane = (e.target as HTMLElement).closest<HTMLElement>('.pane');
-        if (pane && pane.scrollHeight > pane.clientHeight + 2) {
+        if (pane && pane.scrollHeight > pane.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(pane).overflowY)) {
           const end = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 1;
           if ((e.deltaY > 0 && !end) || (e.deltaY < 0 && pane.scrollTop > 0)) return;
         }

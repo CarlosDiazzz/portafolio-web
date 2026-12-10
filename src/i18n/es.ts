@@ -111,7 +111,7 @@ export const es: Content = {
   projects: [
     {
       id: 'volvo',
-      brand: 'Volvo Buses',
+      brand: 'Volvo VAKT',
       sub: 'Telemetría cibersegura para autobuses',
       story: {
         problem: 'El reto de Volvo Buses pedía detectar lo que pasa en la carrocería de un autobús y transmitirlo sin que nadie pueda leerlo, falsificarlo o repetirlo en el camino. Sin autobús disponible, un celular hace de nodo sensor y el bus CAN se simula.',
@@ -229,9 +229,9 @@ export const es: Content = {
     },
     {
       id: 'bachesito',
-      brand: 'BachesITO',
+      brand: 'BachecITO',
       sub: 'Reporte y priorización de baches',
-      name: 'BachesITO',
+      name: 'BachecITO',
       tag: 'HackaTec 2026 · Equipo · 1er lugar etapa local (ITO)',
       what: 'Plataforma de gestión vial: los ciudadanos reportan baches con foto y el gobierno prioriza cuáles atender primero.',
       did: [
@@ -284,8 +284,8 @@ export const es: Content = {
     },
     {
       id: 'sitciit',
-      brand: 'SIT-CIIT',
-      sub: 'Telemetría de carga para el Corredor Interoceánico',
+      brand: 'Zenda',
+      sub: 'SIT-CIIT: telemetría de carga para el Corredor Interoceánico',
       name: 'SIT-CIIT: telemetría de carga para el Corredor Interoceánico',
       tag: 'HackaTec 2026 · Equipo · Desarrollador principal de la app móvil · 3er lugar regional (Región 5) · Sep. 2026',
       what: 'Sistema que convierte celulares en nodos de telemetría de carga y muestra su estado en un centro de control web con mapa.',
@@ -328,7 +328,7 @@ export const es: Content = {
   achievements: [
     { place: '2º lugar nacional', detail: 'HackaTec – InnovaTecNM 2026 · Reto Volvo Buses · Puebla, nov. 2026' },
     { place: '3er lugar regional', detail: 'HackaTec – InnovaTecNM 2026 · SIT-CIIT (Región 5)' },
-    { place: '1er lugar local', detail: 'HackaTec 2026 · BachesITO (ITO)' },
+    { place: '1er lugar local', detail: 'HackaTec 2026 · BachecITO (ITO)' },
   ],
   skills: [
     { group: 'Backend', items: 'Java 21 · Spring Boot · Spring Security · Laravel · PHP · Node.js (Fastify) · Python (FastAPI) · APIs REST' },
