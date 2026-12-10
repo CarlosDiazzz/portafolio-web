@@ -2,6 +2,7 @@
 @import "@fontsource-variable/ibm-plex-sans";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/bebas-neue/latin-400.css";
 
 @theme {
   --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
@@ -226,7 +227,7 @@ html.motion-paused .bar-item { animation-play-state: paused; }
 .flow li:not(:last-child)::after { content: ''; position: absolute; left: .3rem; top: 1.35rem; bottom: .1rem; width: 1px; background: var(--color-line); }
 .flow span { color: var(--color-muted); font-size: .9rem; }
 @media (min-width: 1024px) {
-  .pane-cover { width: 76vw; }
+  .pane-cover { width: 56vw; }
   .pane-story { width: 40rem; display: flex; flex-direction: column; justify-content: center; }
   .pane-wide { width: 58rem; display: flex; flex-direction: column; justify-content: safe center; }
 }
@@ -239,3 +240,12 @@ html.motion-paused .bar-item { animation-play-state: paused; }
   .pane-text { display: flex; flex-direction: column; justify-content: safe center; }
   .pane-narrow { width: 33rem; }
 }
+
+/* Portada tipográfica: el nombre ocupa la pantalla */
+.pane-word { background: var(--pc); color: var(--pf); display: flex; align-items: center; overflow: hidden; }
+.word { font-family: 'Bebas Neue', var(--font-sans); font-weight: 400; text-transform: uppercase; font-size: clamp(5.5rem, 31vw, 13rem); line-height: .86; letter-spacing: .01em; }
+@media (min-width: 1024px) {
+  .pane-word { padding: 0 4vw; }
+  .word { font-size: 122vh; line-height: .74; white-space: nowrap; padding-top: .05em; }
+}
+@media (max-width: 1023px) { .pane-word { min-height: 55svh; padding-block: 3rem 1rem; } }

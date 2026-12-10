@@ -167,7 +167,7 @@ export const en: Content = {
     },
     {
       id: 'reservas',
-      brand: 'Bookings',
+      brand: 'Casas Calenda',
       sub: 'Vacation-rental booking platform',
       name: 'Vacation-rental booking platform',
       tag: 'Freelance · Real client · In production · Solo',

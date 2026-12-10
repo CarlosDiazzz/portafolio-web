@@ -167,8 +167,8 @@ export const es: Content = {
     },
     {
       id: 'reservas',
-      brand: 'Reservas',
-      sub: 'Plataforma de alquileres vacacionales',
+      brand: 'Casas Calenda',
+      sub: 'Plataforma de reservas de alquileres vacacionales',
       name: 'Plataforma de reservas de alquileres vacacionales',
       tag: 'Freelance · Cliente real · En producción · Individual',
       what: 'Plataforma de reservas para cabañas vacacionales en Oaxaca: sitio público, panel de administración, reseñas de huéspedes y sincronización de calendarios con las plataformas de alquiler.',
