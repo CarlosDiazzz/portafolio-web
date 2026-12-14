@@ -157,7 +157,12 @@ html.motion-paused .marquee-track { animation-play-state: paused; }
 ::view-transition-new(root) { z-index: 2; -webkit-mask: radial-gradient(circle at center, #000 55%, transparent 70%) 0 0 / 0 0 no-repeat; mask: radial-gradient(circle at center, #000 55%, transparent 70%) 0 0 / 0 0 no-repeat; }
 
 /* Durante el cambio de tema no hay transiciones: el aspecto nuevo debe aparecer completo, sin desvanecerse desde el viejo */
-html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+/* Las figuras de proyectos quedan fuera: no cambian de color con el tema y deben seguir transformándose */
+html.theme-switching *:not(.shape), html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+/* Capa propia y en vivo: el foco no las deja congeladas en la foto del tema anterior */
+::view-transition-group(shapes) { animation: none; }
+::view-transition-old(shapes) { display: none; }
+::view-transition-new(shapes) { animation: none; }
 
 [data-cat][hidden] { display: none; }
 

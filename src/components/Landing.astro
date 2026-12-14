@@ -429,7 +429,8 @@ import { techIcons } from '../i18n/tech';
       wantTheme = t;
       root.classList.add('theme-switching');
       let ended = false;
-      const endSwitch = () => { if (ended) return; ended = true; setTimeout(() => root.classList.remove('theme-switching'), 60); };
+      const figs = $('#project-list');
+      const endSwitch = () => { if (ended) return; ended = true; figs?.style.removeProperty('view-transition-name'); setTimeout(() => root.classList.remove('theme-switching'), 60); };
       const apply = () => { applyTheme(wantTheme); try { localStorage.setItem('theme', wantTheme); } catch {} };
       const vt = (document as any).startViewTransition?.bind(document);
       if (!vt || reduce) { apply(); endSwitch(); return; }
@@ -437,6 +438,17 @@ import { techIcons } from '../i18n/tech';
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       const maxR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
       const S = (2 * maxR) / 0.7; // diámetro del foco; el borde suave llega al 70 %
+      // Su capa se pinta encima de todo, así que solo se separa si no la tapa ningún control flotante.
+      if (figs) {
+        const f = figs.getBoundingClientRect();
+        const covered = $$('body *').some((el) => {
+          const cs = getComputedStyle(el);
+          if (el.contains(figs) || figs.contains(el) || cs.visibility === 'hidden' || cs.opacity === '0' || !['fixed', 'sticky'].includes(cs.position)) return false;
+          const o = el.getBoundingClientRect();
+          return o.width > 0 && o.height > 0 && o.left < f.right && o.right > f.left && o.top < f.bottom && o.bottom > f.top;
+        });
+        if (!covered) figs.style.setProperty('view-transition-name', 'shapes');
+      }
       let tr: any;
       try { tr = vt(apply); } catch { apply(); endSwitch(); return; }
       tr.finished?.then(endSwitch, endSwitch);
